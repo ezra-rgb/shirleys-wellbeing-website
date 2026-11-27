@@ -1,14 +1,27 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SponsorBand from '../components/SponsorBand.astro';
+import { partnerLogos } from '../config/partners';
 import { partners } from '../content/pages/partners';
-const { hero, offer, ways, who, boundary } = partners;
+const { band, hero, offer, ways, who, boundary } = partners;
+const offerHues = ['sun', 'coral', 'leaf', 'sky'];
+const wayHues = ['sun', 'coral', 'sky', 'leaf'];
+const whoHues = ['sun', 'lilac', 'leaf'];
 ---
 <BaseLayout title={partners.meta.title} description={partners.meta.description}>
-  <section class="hero tone-dark" aria-labelledby="partners-title">
+  <!-- Partner logo band: first thing on the page -->
+  <section class="logo-band tone-strip" aria-label={band.heading}>
+    <div class="container">
+      <p class="band-title">{band.heading}</p>
+      <SponsorBand items={partnerLogos} label="Our partners" />
+    </div>
+  </section>
+
+  <section class="page-hero tone-dark" aria-labelledby="partners-title">
     <div class="container">
       <p class="eyebrow">{hero.eyebrow}</p>
-      <h1 id="partners-title" class="hero-title">{hero.title}</h1>
-      <p class="lead hero-lead">{hero.lead}</p>
+      <h1 id="partners-title">{hero.title}</h1>
+      <p class="lead">{hero.lead}</p>
       <div class="button-row">
         <a class="button button-primary" href={hero.primaryCta.href}>{hero.primaryCta.label}</a>
         <a class="button button-ghost" href={hero.secondaryCta.href}>{hero.secondaryCta.label}</a>
@@ -16,68 +29,72 @@ const { hero, offer, ways, who, boundary } = partners;
     </div>
   </section>
 
+  <!-- What we offer (light) -->
   <section class="tone-light section" aria-labelledby="offer-title">
     <div class="container">
       <h2 id="offer-title">{offer.heading}</h2>
-      <ul class="offer-grid">
-        {offer.items.map((o) => (
-          <li class="card tone-card">
+      <ul class="grid-2 cards">
+        {offer.items.map((o, i) => (
+          <li class:list={['card tone-card top-band', `hue-${offerHues[i]}`]}>
             <h3 class="card-title">{o.title}</h3>
             <p>{o.text}</p>
             {o.link && <a class="text-link" href={o.link.href}>{o.link.label}</a>}
           </li>
         ))}
       </ul>
-
-      <div class="ways split split-narrow-wide">
-        <h2>{ways.heading}</h2>
-        <ul class="ways-list">{ways.items.map((w) => <li>{w}</li>)}</ul>
-      </div>
     </div>
   </section>
 
+  <!-- Ways to work together (dark) -->
+  <section class="tone-panel section" aria-labelledby="ways-title">
+    <div class="container split">
+      <div>
+        <h2 id="ways-title">{ways.heading}</h2>
+        <p>{ways.confidentiality}</p>
+      </div>
+      <ul class="ways-grid">
+        {ways.items.map((w, i) => <li class={`hue-${wayHues[i]}`}>{w}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Who we'd like to hear from (light) -->
   <section class="tone-alt section" aria-labelledby="who-title">
     <div class="container">
       <h2 id="who-title">{who.heading}</h2>
-      <ul class="who-grid">
-        {who.items.map((w) => (
-          <li>
+      <ul class="grid-3 cards">
+        {who.items.map((w, i) => (
+          <li class:list={['card tone-card top-band stack-card', `hue-${whoHues[i]}`]}>
             <h3 class="card-title">{w.title}</h3>
             <p>{w.text}</p>
-            {w.link && <a class="text-link" href={w.link.href}>{w.link.label}</a>}
+            {w.link && <a class="text-link push" href={w.link.href}>{w.link.label}</a>}
           </li>
         ))}
       </ul>
-      <div class="boundary card-dark tone-panel">
-        <h2 class="boundary-title">{boundary.heading}</h2>
-        <p>{boundary.text}</p>
+    </div>
+  </section>
+
+  <!-- What we are not, dark panel on light -->
+  <section class="tone-light section section-flush-top">
+    <div class="container">
+      <div class="card-dark tone-panel panel-close">
+        <div>
+          <h2>{boundary.heading}</h2>
+          <span class="dawn-rule"></span>
+          <p>{boundary.text}</p>
+        </div>
+        <a class="button button-primary" href={hero.primaryCta.href}>{hero.primaryCta.label}</a>
       </div>
     </div>
   </section>
 </BaseLayout>
 <style>
-  .hero { padding-block: clamp(3.5rem, 2rem + 5vw, 6.5rem); }
-  .hero-title { max-width: 16ch; margin-bottom: 1.5rem; }
-  .hero-lead { max-width: 36rem; margin-bottom: 2.25rem; }
-
-  .offer-grid { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: var(--space-4); }
-  .card-title { font-size: 1.25rem; margin-bottom: 0.6rem; }
-  .offer-grid p, .who-grid p { font-size: 1rem; }
-  .offer-grid .text-link, .who-grid .text-link { font-size: 1rem; }
-
-  .ways { margin-top: var(--space-6); }
-  .ways h2 { margin: 0; }
-  .ways-list { list-style: none; border-top: 1px solid var(--rule); }
-  .ways-list li { padding-block: 1rem; border-bottom: 1px solid var(--rule); font-family: var(--font-head); font-weight: 800; font-size: 1.25rem; color: var(--head); }
-
-  .who-grid { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin-top: var(--space-4); }
-  .who-grid li { border-top: 2px solid var(--light-heading); padding-top: 1rem; }
-
-  .boundary { margin-top: var(--space-6); padding: clamp(1.75rem, 1rem + 2.5vw, 2.75rem); }
-  .boundary-title { font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem); margin-bottom: 0.75rem; }
-  .boundary p { max-width: 44rem; }
-
-  @media (max-width: 1000px) { .offer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 760px) { .who-grid { grid-template-columns: minmax(0, 1fr); } }
-  @media (max-width: 560px) { .offer-grid { grid-template-columns: minmax(0, 1fr); } }
+  .logo-band { padding-block: 2.5rem 2rem; border-bottom: 1px solid var(--dark-rule); }
+  .band-title { font-family: var(--font-body); font-size: var(--fs-eyebrow); font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--amber); margin: 0 0 1rem; }
+  h2 { margin-bottom: 1.25rem; }
+  .cards { margin-top: var(--space-5); }
+  .card p { font-size: 1rem; }
+  .ways-grid { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .ways-grid li { background: var(--dark-page); border-left: 4px solid var(--hue); border-radius: var(--radius-card); padding: 1.25rem 1.25rem; font-family: var(--font-head); font-weight: 800; font-size: 1.25rem; line-height: 1.2; color: #fff; }
+  @media (max-width: 560px) { .ways-grid { grid-template-columns: minmax(0, 1fr); } }
 </style>

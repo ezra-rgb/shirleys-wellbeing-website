@@ -164,3 +164,64 @@ a:hover { text-decoration-thickness: 2px; }
   margin: 0 0 1.5rem;
 }
 .notice strong { color: var(--light-heading); }
+
+/* ---- Shared page patterns (site concept, November 2026) ---- */
+
+/* Hope hues: set --hue (decorative bands, icons on dark) and --hue-ink (text and icons on light). */
+.hue-sun { --hue: var(--hope-sun); --hue-ink: var(--amber-text); }
+.hue-coral { --hue: var(--hope-coral); --hue-ink: var(--hope-coral-ink); }
+.hue-sky { --hue: var(--hope-sky); --hue-ink: var(--hope-sky-ink); }
+.hue-leaf { --hue: var(--hope-leaf); --hue-ink: var(--hope-leaf-ink); }
+.hue-lilac { --hue: var(--hope-lilac); --hue-ink: var(--hope-lilac-ink); }
+.top-band { border-top: 5px solid var(--hue, var(--hope-sun)); }
+.hue-ink { color: var(--hue-ink); }
+:is(.tone-dark, .tone-panel, .tone-strip) .hue-ink { color: var(--hue); }
+.tag {
+  display: block; margin: 0 0 0.75rem;
+  font-family: var(--font-body); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--hue-ink, var(--eyebrow));
+}
+:is(.tone-dark, .tone-panel, .tone-strip) .tag { color: var(--hue, var(--eyebrow)); }
+.pill {
+  align-self: flex-start; display: inline-block; margin: 0 0 0.75rem; padding: 0.25rem 0.6rem; border-radius: 3px;
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  background: var(--hue, var(--hope-sun)); color: var(--light-heading);
+}
+
+/* Page hero: dark, text only. */
+.page-hero { padding-block: clamp(3.5rem, 2rem + 5vw, 6.5rem); }
+.page-hero h1 { max-width: 13ch; margin-bottom: 1.75rem; }
+.page-hero .lead { max-width: 36rem; }
+.page-hero .button-row { margin-top: 2.25rem; }
+
+/* Responsive card grids. */
+.grid-3 { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1.25rem; }
+.grid-4 { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.25rem; }
+.grid-2 { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 1.25rem; }
+.stack-card { display: flex; flex-direction: column; }
+.stack-card > p { font-size: 1rem; }
+.stack-card .push { margin-top: auto; padding-top: 0.75rem; }
+.card-dark.pad { padding: 1.75rem 1.5rem; }
+.card-title { font-size: 1.25rem; margin-bottom: 0.6rem; }
+
+/* Lists with a rule between items. */
+.rule-list { list-style: none; border-top: 1px solid var(--rule); }
+.rule-list li { padding-block: 0.8rem; border-bottom: 1px solid var(--rule); }
+.rule-list.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); column-gap: 1.5rem; border-top: 0; }
+.rule-list.cols li { border-top: 1px solid var(--rule); border-bottom: 0; }
+
+/* Big figures with a coloured rule above. */
+.figure-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: var(--space-4); }
+.figure-list li { border-top: 4px solid var(--hue, var(--hope-sun)); padding-top: 1.25rem; }
+.figure-num { font-family: var(--font-head); font-weight: 800; font-size: var(--fs-stat); line-height: 1; letter-spacing: -0.03em; color: var(--head); margin-bottom: 0.75rem; }
+.figure-list .caption a { color: var(--caption); display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Dark panel sitting on a light section, used to close pages. */
+.panel-close { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); padding: clamp(1.75rem, 1rem + 2.5vw, 3.25rem); }
+.panel-close > div { flex: 1 1 28rem; min-width: 0; }
+.panel-close h2 { font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem); margin-bottom: 0; }
+.dawn-rule { display: block; height: 3px; width: 7.5rem; margin-block: 1.25rem; background: var(--dawn); }
+.section-flush-top { padding-top: 0; }
+
+/* A small coloured bar above a section heading. */
+.hue-bar { display: block; width: 4.5rem; height: 5px; margin-bottom: 1.5rem; background: var(--hue); }

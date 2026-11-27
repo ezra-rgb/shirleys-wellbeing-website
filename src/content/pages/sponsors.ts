@@ -32,7 +32,7 @@ export const sponsorsPage = {
         tag: 'Programmes',
         title: 'Sponsor a programme',
         text: 'Fund a Beyond the Tills group, one-to-one support for shop owners and managers, or MOVE sessions in a local area, so more people can get support close to where they work.',
-        link: { label: 'About our programmes', href: '/programmes' },
+        link: { label: 'About our programmes', href: '/how-we-help#programmes' },
       },
       {
         tag: 'People',

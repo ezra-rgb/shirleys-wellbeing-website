@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { whoWeSupport as page } from '../content/pages/who-we-support';
+const { hero, women, anyone, retail, close } = page;
+---
+<BaseLayout title={page.meta.title} description={page.meta.description}>
+  <section class="page-hero tone-dark" aria-labelledby="who-title">
+    <div class="container">
+      <p class="eyebrow">{hero.eyebrow}</p>
+      <h1 id="who-title">{hero.title}</h1>
+      <p class="lead">{hero.lead}</p>
+      <div class="button-row">
+        <a class="button button-primary" href={hero.primaryCta.href}>{hero.primaryCta.label}</a>
+        <a class="button button-ghost" href={hero.secondaryCta.href}>{hero.secondaryCta.label}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Women and girls (light) -->
+  <section id="women-and-girls" class="tone-light section hue-lilac" aria-labelledby="women-title">
+    <div class="container split">
+      <div>
+        <span class="hue-bar"></span>
+        <p class="tag">{women.tag}</p>
+        <h2 id="women-title">{women.heading}</h2>
+        {women.paragraphs.map((p) => <p class="body-lg">{p}</p>)}
+      </div>
+      <div class="card tone-card">
+        <h3 class="list-heading">{women.includesHeading}</h3>
+        <ul class="rule-list cols">{women.includes.map((i) => <li>{i}</li>)}</ul>
+      </div>
+    </div>
+    <div class="container">
+      <div class="soon tone-dark">
+        <p>{women.comingSoon}</p>
+        <a class="button button-primary" href={women.register.href}>{women.register.label}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Anyone (dark) -->
+  <section class="tone-panel section hue-sky" aria-labelledby="anyone-title">
+    <div class="container split">
+      <div>
+        <span class="hue-bar"></span>
+        <p class="tag">{anyone.tag}</p>
+        <h2 id="anyone-title">{anyone.heading}</h2>
+        <p class="body-lg">{anyone.text}</p>
+      </div>
+      <div>
+        <h3 class="list-heading">{anyone.signsHeading}</h3>
+        <ul class="rule-list">{anyone.signs.map((s) => <li>{s}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Retail (light) -->
+  <section class="tone-alt section hue-sun" aria-labelledby="retail-title">
+    <div class="container retail-row">
+      <div>
+        <span class="hue-bar"></span>
+        <p class="tag">{retail.tag}</p>
+        <h2 id="retail-title">{retail.heading}</h2>
+        <p class="body-lg">{retail.text}</p>
+      </div>
+      <a class="button button-primary" href={retail.cta.href}>{retail.cta.label}</a>
+    </div>
+  </section>
+
+  <!-- Close -->
+  <section class="tone-light section section-flush-top">
+    <div class="container">
+      <div class="card-dark tone-panel panel-close">
+        <div>
+          <h2>{close.heading}</h2>
+          <span class="dawn-rule"></span>
+          <p>{close.text}</p>
+        </div>
+        <a class="button button-primary" href={close.cta.href}>{close.cta.label}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  h2 { margin-bottom: 1.25rem; }
+  .body-lg { font-size: 1.1875rem; }
+  .list-heading { font-family: var(--font-body); font-size: 1rem; font-weight: 700; letter-spacing: 0; margin-bottom: 0.75rem; }
+  .split { align-items: start; }
+  .soon { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; margin-top: var(--space-5); padding: 1.25rem 1.5rem; border-radius: var(--radius-card); }
+  .soon p { margin: 0; color: var(--dark-text); }
+  .retail-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); }
+  .retail-row > div { flex: 1 1 32rem; max-width: 46rem; }
+</style>

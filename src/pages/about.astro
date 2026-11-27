@@ -1,69 +1,76 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Photo from '../components/Photo.astro';
-import HopeHorizon from '../components/HopeHorizon.astro';
 import { hasPhoto } from '../lib/photos';
 import { about } from '../content/pages/about';
 const { hero, story, areNot, approach, values } = about;
 const withPortrait = hasPhoto('about-founder');
+const approachHues = ['sun', 'coral', 'sky', 'lilac'];
+const valueHues = ['sun', 'coral', 'sky', 'leaf'];
 ---
 <BaseLayout title={about.meta.title} description={about.meta.description}>
-  <section class="hero tone-dark" aria-labelledby="about-title">
-    <div class="container hero-split">
-      <div>
-        <p class="eyebrow">{hero.eyebrow}</p>
-        <h1 id="about-title" class="hero-title">{hero.title}</h1>
-        <p class="lead hero-lead">{hero.lead}</p>
-      </div>
-      {withPortrait ? <Photo slot="about-founder" loading="eager" class="hero-photo" /> : <HopeHorizon class="hero-art" />}
-    </div>
-  </section>
-
-  <section id="our-story" class="story tone-panel section" aria-labelledby="story-title">
-    <div class="container split split-narrow-wide">
-      <h2 id="story-title">{story.heading}</h2>
-      <div class="story-body">
-        {story.paragraphs.map((p) => <p>{p}</p>)}
-        <p>{story.closingLead} <strong class="story-question">{story.question}</strong></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="are-not tone-light section" aria-labelledby="are-not-title">
+  <section class="page-hero tone-dark" aria-labelledby="about-title">
     <div class="container">
-      <h2 id="are-not-title" class="measure">{areNot.heading}</h2>
-      <div class="are-not-grid">
-        {[{ ...areNot.are, cls: 'label-are' }, { ...areNot.not, cls: 'label-not' }].map((col) => (
-          <div class="card tone-card are-not-card">
-            <h3 class:list={['eyebrow', col.cls]}>{col.label}</h3>
-            <ul class="bullets">{col.items.map((i) => <li>{i}</li>)}</ul>
+      <p class="eyebrow">{hero.eyebrow}</p>
+      <h1 id="about-title" class="about-h1">{hero.title}</h1>
+      <p class="lead">{hero.lead}</p>
+    </div>
+  </section>
+
+  <!-- Our story (light). The founder portrait appears beside it once supplied. -->
+  <section id="our-story" class="tone-light section" aria-labelledby="story-title">
+    <div class:list={['container', withPortrait && 'story-split']}>
+      {withPortrait && <Photo slot="about-founder" class="story-photo" />}
+      <div class="story-body">
+        <h2 id="story-title" class="eyebrow story-eyebrow">{story.heading}</h2>
+        <p class="story-first">{story.paragraphs[0]}</p>
+        {story.paragraphs.slice(1).map((p) => <p>{p}</p>)}
+        <p class="story-lead-in">{story.closingLead}</p>
+        <p class="story-question">{story.question}</p>
+        <span class="dawn-rule"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- What we are, and what we're not (dark) -->
+  <section class="tone-panel section" aria-labelledby="are-not-title">
+    <div class="container">
+      <h2 id="are-not-title" class="measure-wide">{areNot.heading}</h2>
+      <div class="grid-2 cards">
+        {[{ ...areNot.are, hue: 'leaf' }, { ...areNot.not, hue: 'coral' }].map((col) => (
+          <div class:list={['card-dark tone-dark pad top-band', `hue-${col.hue}`]}>
+            <h3 class="col-label hue-ink">{col.label}</h3>
+            <ul class="rule-list">{col.items.map((i) => <li>{i}</li>)}</ul>
           </div>
         ))}
       </div>
-
-      <div class="approach split split-narrow-wide">
-        <div>
-          <h2>{approach.heading}</h2>
-          <p class="measure">{approach.lead}</p>
-        </div>
-        <ol class="commitments">
-          {approach.commitments.map((c, i) => (
-            <li>
-              <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <p><strong>{c.title}</strong> {c.text}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
     </div>
   </section>
 
-  <section class="values tone-alt section" aria-labelledby="values-title">
+  <!-- How we work (light) -->
+  <section class="tone-alt section" aria-labelledby="approach-title">
+    <div class="container">
+      <p class="eyebrow">{approach.heading}</p>
+      <h2 id="approach-title" class="measure-wide">{approach.subheading}</h2>
+      <p class="lead measure-wide">{approach.lead}</p>
+      <ul class="grid-4 cards">
+        {approach.commitments.map((c, i) => (
+          <li class:list={['card tone-card top-band', `hue-${approachHues[i]}`]}>
+            <h3 class="card-title">{c.title}</h3>
+            <p class="small">{c.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Values (dark) -->
+  <section class="tone-dark section" aria-labelledby="values-title">
     <div class="container">
       <h2 id="values-title">{values.heading}</h2>
-      <ul class="values-grid">
-        {values.items.map((v) => (
-          <li>
+      <ul class="figure-list cards">
+        {values.items.map((v, i) => (
+          <li class={`hue-${valueHues[i]}`}>
             <h3 class="value-name">{v.name}</h3>
             <p>{v.line}</p>
           </li>
@@ -73,45 +80,16 @@ const withPortrait = hasPhoto('about-founder');
   </section>
 </BaseLayout>
 <style>
-  .hero { padding-block: clamp(3.5rem, 2rem + 5vw, 6.5rem); }
-  .hero-split { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--space-5); align-items: center; }
-  .hero-art { max-width: 440px; justify-self: end; }
-  .hero-title { max-width: 15ch; margin-bottom: 1.75rem; }
-  .hero-lead { max-width: 34rem; }
-
-  .story h2 { margin: 0; }
-  .story-body p { color: var(--body); }
-  .story-question { color: var(--head); }
-
-  .are-not h2 { margin-bottom: var(--space-4); }
-  .are-not-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-  .are-not-card { padding: 2rem 1.75rem; }
-  .are-not-card .bullets { font-size: 1rem; }
-  .label-are { color: var(--teal); }
-  .label-not { color: var(--amber-text); }
-
-  .approach { margin-top: var(--space-6); }
-  .approach h2 { margin-bottom: 1rem; }
-  .commitments { list-style: none; border-top: 1px solid var(--rule); }
-  .commitments li { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); gap: 0.75rem; padding-block: 1.25rem; border-bottom: 1px solid var(--rule); }
-  .commitments p { font-size: 1.0625rem; margin: 0; }
-  .commitments strong { color: var(--head); }
-  .num { font-family: var(--font-head); font-weight: 800; color: var(--teal); font-size: 1.0625rem; line-height: 1.6; }
-
-  .values h2 { margin-bottom: var(--space-4); }
-  .values-grid { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
-  .values-grid li { border-top: 4px solid var(--hope-coral); padding-top: 1rem; }
-  .values-grid li:nth-child(2) { border-top-color: var(--hope-sky); }
-  .values-grid li:nth-child(3) { border-top-color: var(--hope-leaf); }
-  .values-grid li:nth-child(4) { border-top-color: var(--hope-lilac); }
-  .value-name { font-size: 1.25rem; margin-bottom: 0.35rem; }
-  .values-grid p { font-size: 1rem; }
-
-  @media (max-width: 900px) {
-    .hero-split { grid-template-columns: minmax(0, 1fr); }
-    .hero-art { justify-self: center; max-width: 320px; }
-    .values-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @media (max-width: 680px) { .are-not-grid { grid-template-columns: minmax(0, 1fr); } }
-  @media (max-width: 480px) { .values-grid { grid-template-columns: minmax(0, 1fr); } }
+  .about-h1 { max-width: 14ch; }
+  h2 { margin-bottom: 1.25rem; }
+  .cards { margin-top: var(--space-5); }
+  .story-split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-5); align-items: start; }
+  .story-body { max-width: 48rem; }
+  .story-eyebrow { font-family: var(--font-body); font-weight: 650; letter-spacing: 0.14em; }
+  .story-first { font-size: var(--fs-lead); color: var(--head); }
+  .story-lead-in { margin-top: 2rem; margin-bottom: 0.5rem; }
+  .story-question { font-family: var(--font-head); font-weight: 800; font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem); line-height: 1.08; letter-spacing: -0.03em; color: var(--head); max-width: 16ch; margin: 0; }
+  .col-label { font-size: 1.375rem; margin-bottom: 0.75rem; }
+  .value-name { font-size: clamp(1.75rem, 1.5rem + 0.8vw, 2.125rem); color: #fff; margin-bottom: 0.4rem; }
+  @media (max-width: 900px) { .story-split { grid-template-columns: minmax(0, 1fr); } }
 </style>

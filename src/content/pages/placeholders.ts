@@ -14,7 +14,7 @@ export const storiesPage = {
     "Taking part in Shirley's never requires taking part in publicity, and nobody is ever asked to describe what happened.",
   ],
   primaryCta: { label: 'Talk to us', href: '/lets-talk' },
-  secondaryCta: { label: 'See how we help', href: '/#how-we-help' },
+  secondaryCta: { label: 'See how we help', href: '/how-we-help' },
 };
 
 export const getInvolvedPage = {

@@ -3,7 +3,7 @@
 Items the V2 build could not complete without inventing content. Each is marked in the
 code where it applies. Nothing below has been guessed or published as fact.
 
-Last reviewed: 26 October 2026.
+Last reviewed: 27 November 2026.
 
 ## 1. Legal (Privacy)
 `src/pages/privacy.astro`: sections in italics are marked "being finalised".
@@ -67,3 +67,15 @@ Source: "Beyond the Tills page preview" (PDF, October 2026), built on "Beyond th
 - Sponsors: The Quiet Orbit (links to thequietorbit.uk) and Sutherlands Performance Sciences Ltd (no website, so no link). **Confirmed 26 October 2026:** both companies are owned by the site owner, who granted permission to show both logos. Logos taken from the People of the Pavements partners page.
 - No prices or packages are published. What a sponsorship funds is agreed with each sponsor.
 - "What sponsors can expect" restates commitments already on the site (outcome check-ins at start, end and three months; confidentiality). The recognition line ("your name and logo appear on this page") was removed on 26 October 2026 at the owner's request.
+
+## 11. Broadened mission and new site (27 November 2026)
+The owner repositioned Shirley's: support for anyone affected by violence and abuse, led by a focus on violence against women and girls (VAWG), with retail as one strand. The site was rebuilt to match the approved site concept (Claude design canvas) page for page.
+- **VAWG services: still to be supplied by the owner.** Until then, Home, Who we support and How we help say more support for women and girls "is on the way" with a register-interest route. Existing programmes (Talk, Connect, Be supported, Move) are presented as open to everyone.
+- New wording drafted for the concept and approved with it: the women and girls description on Who we support (forms of violence listed), the "You might notice" list, and the broadened About and Partners copy (About headline "Built for the person afterwards", Partners headline "Your team carries what happens to them").
+- **National Domestic Abuse Helpline 0808 2000 247:** verified on refuge.org.uk and gov.uk, 27 November 2026. Free, 24 hours, run by Refuge for women and for friends, family and colleagues. It is in the safety strip (shortened to "Domestic Abuse Helpline, 24/7" on wide screens only), the footer crisis panel, How we help and Talk to us. Recheck periodically.
+- **Silent Solution (press 55):** verified on policeconduct.gov.uk, 27 November 2026. Mobiles only, so the site says "From a mobile".
+- **Quick exit** goes to BBC Weather and replaces the page in the browser history. The destination is set in `src/config/site.ts`.
+- **"Your safety comes first. We'll agree with you how and when it's safe to get in touch."** was added to What you can expect. Confirm this is how contact will work in practice.
+- **Partner logos:** People of the Pavements (downloaded from peopleofthepavements.co.uk, `logo-compact.png`) and The Quiet Orbit. Permission for both confirmed by the owner, 27 November 2026.
+- The founder portrait placeholder shown in the concept is not rendered on the live site: the About story runs full width until a real photo is added to the `about-founder` slot.
+- `/programmes`, `/sponsors` and `/beyond-the-tills` still exist with their earlier retail-focused copy, now with the new header, footer and logo. Decide whether to keep, update or retire them.

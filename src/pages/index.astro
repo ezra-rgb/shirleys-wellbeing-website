@@ -1,151 +1,117 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Photo from '../components/Photo.astro';
 import Expectations from '../components/Expectations.astro';
-import HopeHorizon from '../components/HopeHorizon.astro';
 import RouteIcon from '../components/RouteIcon.astro';
-import { hasPhoto } from '../lib/photos';
 import { home } from '../content/pages/home';
 import { site } from '../config/site';
-const { hero, problem, howWeHelp, featured, programmesCta, employers } = home;
-const showQuote = problem.quote.consentConfirmed && problem.quote.text !== '';
-const showEvidencePhoto = hasPhoto('home-evidence');
+const { hero, who, help, retail } = home;
+const routeHues = ['coral', 'sky', 'leaf', 'lilac'];
 ---
 <BaseLayout title={home.meta.title} description={home.meta.description}>
-  <!-- Dark hero -->
-  <section class="hero tone-dark" aria-labelledby="hero-title">
-    <div class="container hero-split">
-      <div>
-        <p class="eyebrow">{hero.eyebrow}</p>
-        <h1 id="hero-title" class="hero-title">{hero.title}</h1>
-        <p class="lead hero-lead">{hero.lead}</p>
-        <div class="button-row">
-          <a class="button button-primary" href={hero.primaryCta.href}>{hero.primaryCta.label}</a>
-          <a class="button button-ghost" href={hero.secondaryCta.href}>{hero.secondaryCta.label}</a>
-          <a class="button button-ghost" href={programmesCta.href}>{programmesCta.label}</a>
-        </div>
-        <p class="caption hero-note">{site.locationLine}</p>
+  <!-- Dark hero, text only -->
+  <section class="page-hero home-hero tone-dark" aria-labelledby="hero-title">
+    <div class="container">
+      <p class="eyebrow">{hero.eyebrow}</p>
+      <h1 id="hero-title">{hero.title}</h1>
+      <p class="lead">{hero.lead}</p>
+      <div class="button-row">
+        <a class="button button-primary" href={hero.primaryCta.href}>{hero.primaryCta.label}</a>
+        <a class="button button-ghost" href={hero.secondaryCta.href}>{hero.secondaryCta.label}</a>
       </div>
-      <HopeHorizon class="hero-art" />
+      <p class="caption hero-note">{site.locationLine}</p>
     </div>
   </section>
 
-  <!-- Dark problem and evidence -->
-  <section class="problem tone-panel section" aria-labelledby="problem-title">
+  <!-- Light: who we support -->
+  <section class="tone-light section" aria-labelledby="who-title">
     <div class="container">
-      <h2 id="problem-title" class="measure-wide">{problem.heading}</h2>
-      <p class="lead measure-wide">{problem.lead}</p>
-      <ul class="stats" aria-label="The scale of the problem">
-        {problem.stats.map((s) => (
-          <li class="stat">
-            <p class="stat-figure">{s.figure}</p>
-            <p class="stat-text">{s.text}</p>
-            <p class="caption stat-source">
-              {s.href ? <a href={s.href} rel="noopener">{s.source}</a> : s.source}
-            </p>
+      <p class="eyebrow">{who.eyebrow}</p>
+      <h2 id="who-title" class="measure">{who.heading}</h2>
+      <p class="lead measure-wide">{who.lead}</p>
+      <ul class="grid-3 cards">
+        {who.cards.map((c) => (
+          <li class:list={['card tone-card top-band stack-card who-card', `hue-${c.tone}`]}>
+            <p class="tag">{c.tag}</p>
+            <h3 class="card-title">{c.title}</h3>
+            <p>{c.text}</p>
+            <a class="text-link hue-ink push" href={c.link.href}>{c.link.label}</a>
           </li>
         ))}
       </ul>
-      {(showQuote || showEvidencePhoto) && (
-        <div class="evidence split">
-          <Photo slot="home-evidence" />
-          {showQuote && (
-            <figure class="quote">
-              <blockquote><p>{problem.quote.text}</p></blockquote>
-              <figcaption class="caption">{problem.quote.attribution}</figcaption>
-            </figure>
-          )}
-        </div>
-      )}
     </div>
   </section>
 
-  <!-- Hard edge into light: how we help -->
-  <section id="how-we-help" class="help tone-light section" aria-labelledby="help-title">
+  <!-- Dark: how we help -->
+  <section class="tone-panel section" aria-labelledby="help-title">
     <div class="container">
-      <p class="eyebrow">{howWeHelp.eyebrow}</p>
-      <h2 id="help-title" class="measure">{howWeHelp.heading}</h2>
-      <p class="lead measure-wide">{howWeHelp.lead}</p>
-      <ul class="routes">
-        {howWeHelp.routes.map((r) => (
-          <li class="card route tone-card">
-            <RouteIcon name={r.title} />
+      <p class="eyebrow">{help.eyebrow}</p>
+      <h2 id="help-title" class="measure">{help.heading}</h2>
+      <p class="lead measure-wide">{help.lead}</p>
+      <ul class="grid-4 cards">
+        {help.routes.map((r, i) => (
+          <li class:list={['card-dark tone-dark pad top-band route', `hue-${routeHues[i]}`]}>
+            <span class="hue-ink"><RouteIcon name={r.title} /></span>
             <h3 class="route-title">{r.title}</h3>
             <p>{r.text}{r.strong && <> <strong>{r.strong}</strong></>}</p>
-            <a class="text-link route-link" href={r.link.href}>{r.link.label}</a>
           </li>
         ))}
       </ul>
-      <p class="featured">{featured.text} <a class="text-link" href={featured.link.href}>{featured.link.label}</a></p>
-      <Expectations />
+      <div class="soon">
+        <p>{help.comingSoon}</p>
+        <div class="button-row">
+          <a class="button button-ghost" href={help.register.href}>{help.register.label}</a>
+          <a class="button button-primary" href={help.more.href}>{help.more.label}</a>
+        </div>
+      </div>
     </div>
   </section>
 
-
-  <!-- Employers -->
-  <section id="employers" class="employers tone-light section edge" aria-labelledby="employers-title">
+  <!-- Light: retail strand -->
+  <section class="tone-alt section" aria-labelledby="retail-title">
     <div class="container split">
       <div>
-        <p class="eyebrow">{employers.eyebrow}</p>
-        <h2 id="employers-title">{employers.heading}</h2>
-      </div>
-      <div class="employers-body">
-        <p class="lead">{employers.lead}</p>
-        <p>{employers.body}</p>
+        <p class="eyebrow retail-eyebrow">{retail.eyebrow}</p>
+        <h2 id="retail-title">{retail.heading}</h2>
+        <p class="lead">{retail.lead}</p>
         <div class="button-row">
-          <a class="button button-primary" href={employers.cta.href}>{employers.cta.label}</a>
-          <a class="button button-ghost" href={employers.more.href}>{employers.more.label}</a>
+          <a class="button button-primary" href={retail.primaryCta.href}>{retail.primaryCta.label}</a>
+          <a class="button button-ghost" href={retail.secondaryCta.href}>{retail.secondaryCta.label}</a>
         </div>
       </div>
+      <ul class="figure-list" aria-label="Violence and abuse in retail">
+        {retail.stats.map((s, i) => (
+          <li class={i === 0 ? 'hue-sun' : 'hue-coral'}>
+            <p class="figure-num">{s.figure}</p>
+            <p>{s.text}</p>
+            <p class="caption">{s.href ? <a href={s.href} rel="noopener">{s.source}</a> : s.source}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- What you can expect, dark panel on light -->
+  <section class="tone-light section section-flush-top">
+    <div class="container">
+      <Expectations headingLevel="h2" />
     </div>
   </section>
 </BaseLayout>
 <style>
-  .hero { padding-block: clamp(3.5rem, 2rem + 5vw, 6.5rem) clamp(4rem, 2.5rem + 5vw, 6.5rem); }
-  .hero-split { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-5); align-items: center; }
-  .hero-art { max-width: 520px; justify-self: end; }
-  .hero-title { max-width: 52rem; margin-bottom: 1.75rem; }
-  .hero-lead { max-width: 33rem; margin-bottom: 2.25rem; }
+  .home-hero h1 { max-width: 12ch; }
   .hero-note { margin-top: 2rem; }
-
-  .problem h2 { margin-bottom: 1.25rem; }
-  .stats { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); margin-top: var(--space-5); }
-  .stat { border-top: 3px solid var(--hope-sun); padding-top: 1rem; }
-  .stat:nth-child(2) { border-top-color: var(--hope-coral); }
-  .stat:nth-child(3) { border-top-color: var(--hope-sky); }
-  .stat-figure { font-family: var(--font-head); font-weight: 800; font-size: var(--fs-stat); line-height: 1; letter-spacing: -0.03em; color: var(--head); margin-bottom: 0.75rem; }
-  .stat-text { color: var(--body); margin-bottom: 0.5rem; }
-  .stat-source { margin: 0; }
-  .stat-source a { color: var(--caption); display: inline-flex; align-items: center; min-height: 44px; }
-  .evidence { margin-top: var(--space-6); align-items: center; }
-  .quote { margin: 0; }
-  .quote blockquote { margin: 0 0 1rem; font-family: var(--font-head); font-weight: 800; font-size: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem); line-height: 1.25; color: var(--head); }
-
-  .help h2 { margin-bottom: 1.25rem; }
-  .routes { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: var(--space-5); }
-  /* Each way in gets its own colour of hope: a top band and a darker shade for the icon so it reads on white. */
-  .route { display: flex; flex-direction: column; border-top: 5px solid var(--route); --route: var(--hope-coral); --route-ink: var(--hope-coral-ink); }
-  .route:nth-child(2) { --route: var(--hope-sky); --route-ink: var(--hope-sky-ink); }
-  .route:nth-child(3) { --route: var(--hope-leaf); --route-ink: var(--hope-leaf-ink); }
-  .route:nth-child(4) { --route: var(--hope-lilac); --route-ink: var(--hope-lilac-ink); }
-  .route :global(.route-icon) { color: var(--route-ink); margin-bottom: 1rem; }
-  .route p { font-size: 1rem; flex: 1; }
-  .route-title { font-size: 1.1875rem; letter-spacing: 0.01em; margin-bottom: 0.9rem; }
-  .route-link { margin-top: 0.75rem; font-size: 1rem; }
-
-  .featured { margin-top: var(--space-4); max-width: 46rem; font-size: 1.0625rem; color: var(--head); }
-
-  .employers h2 { margin-bottom: 0; }
-  .employers-body .lead { margin-bottom: 1.25rem; }
-  .employers-body .button-row { margin-top: 1rem; }
-
-  @media (max-width: 1000px) { .routes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 900px) {
-    .hero-split { grid-template-columns: minmax(0, 1fr); }
-    .hero-art { justify-self: center; max-width: 340px; }
-  }
-  @media (max-width: 760px) {
-    .stats { grid-template-columns: minmax(0, 1fr); }
-  }
-  @media (max-width: 560px) { .routes { grid-template-columns: minmax(0, 1fr); } }
+  h2 { margin-bottom: 1.25rem; }
+  .cards { margin-top: var(--space-5); }
+  .who-card { min-height: 17rem; }
+  .route :global(.route-icon) { margin-bottom: 1rem; }
+  .route-title { font-size: 1.1875rem; letter-spacing: 0.04em; margin-bottom: 0.75rem; }
+  .route p { font-size: 1rem; }
+  .route strong { color: var(--dark-text); }
+  .soon { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; margin-top: var(--space-4); padding: 1.25rem 1.5rem; border: 1px solid var(--dark-rule); border-radius: var(--radius-card); }
+  .soon p { margin: 0; color: var(--dark-text); }
+  .retail-eyebrow { color: var(--amber-text); }
+  .split { align-items: start; }
+  .split .lead { margin-bottom: 2rem; }
+  /* The expectations panel brings its own top margin; the section above already spaces it. */
+  .section-flush-top :global(.expect) { margin-top: 0; }
 </style>

@@ -6,7 +6,8 @@
 import { site } from '../config/site';
 import { legalNav } from '../config/navigation';
 import { Image } from 'astro:assets';
-import stacked from '../assets/brand/logo-stacked.png';
+import mark from '../assets/brand/logo-mark.png';
+import Logo from './Logo.astro';
 interface Props { showContact?: boolean }
 const { showContact = true } = Astro.props;
 const { legal } = site;
@@ -37,6 +38,13 @@ const { legal } = site;
         </ul>
       </section>
     </div>
+    <div class="footer-brand">
+      <Image src={mark} alt="The Shirley's icon: three women walking arm in arm" width={72} densities={[1, 2]} class="footer-mark" />
+      <div class="footer-id">
+        <Logo size="footer" />
+        <p class="footer-tagline">{site.tagline}</p>
+      </div>
+    </div>
     <div class="footer-legal">
       <p class="legal-line">
         {site.name}{legal.placeOfRegistration && ` · Registered in ${legal.placeOfRegistration}`}{legal.companyNumber && <>, company no. <a href={legal.companiesHouseUrl} rel="noopener">{legal.companyNumber}</a></>}{legal.registeredOffice && ` · Registered office: ${legal.registeredOffice}`}<span class="copyright"> · &copy; {site.copyrightYear}</span>
@@ -46,10 +54,6 @@ const { legal } = site;
           {legalNav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
         </ul>
       </nav>
-    </div>
-    <div class="footer-brand">
-      <Image src={stacked} alt="Shirley's Wellbeing CIC logo: three people walking arm in arm" width={150} densities={[1, 2]} class="footer-logo" />
-      <p class="footer-tagline">{site.tagline}</p>
     </div>
   </div>
 </footer>
@@ -69,14 +73,14 @@ const { legal } = site;
   .crisis-list li { line-height: 1.5; padding-block: 0.6rem; }
   .crisis-list a { color: var(--dark-text); font-weight: 700; display: inline-block; padding: 12px 10px; margin: -12px -10px; text-decoration: underline; text-decoration-color: var(--dark-rule); }
   .crisis-list a:hover { text-decoration-color: currentColor; }
-  .footer-legal { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem 2rem; flex-wrap: wrap; margin-top: var(--space-5); padding-top: 1.5rem; border-top: 1px solid var(--dark-rule); }
+  .footer-legal { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem 2rem; flex-wrap: wrap; margin-top: var(--space-3); }
   .legal-line { margin: 0; font-size: 0.8125rem; color: var(--dark-caption); max-width: 52rem; }
   .legal-line a { color: var(--dark-secondary); }
   .legal-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; list-style: none; }
   .legal-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.875rem; color: var(--dark-secondary); text-decoration: underline; }
-  .footer-brand { display: flex; align-items: flex-end; gap: 1.5rem; flex-wrap: wrap; margin-top: var(--space-4); }
-  .footer-logo { width: 150px; height: auto; }
-  .footer-tagline { margin: 0; font-family: var(--font-body); font-weight: 700; color: var(--amber); }
-  .footer-tagline::after { content: ''; display: block; height: 3px; margin-top: 0.5rem; background: var(--dawn); border-radius: 2px; }
+  .footer-brand { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--dark-rule); }
+  .footer-mark { width: 72px; height: auto; }
+  .footer-id { display: flex; flex-direction: column; gap: 0.75rem; }
+  .footer-tagline { margin: 0; font-family: var(--font-body); font-weight: 650; font-size: 0.875rem; color: var(--amber); }
   @media (max-width: 860px) { .footer-top { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); } }
 </style>

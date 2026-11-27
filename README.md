@@ -1,8 +1,8 @@
 # Shirley's Wellbeing CIC website (V2)
 
-Public website for Shirley's Wellbeing CIC: for people in retail affected by violence and abuse at work.
+Public website for Shirley's Wellbeing CIC: for anyone affected by violence and abuse, with a particular focus on violence against women and girls (VAWG), and a dedicated strand for people in retail.
 
-V2 follows the "dark into light" design in `design/v2/home.pdf` and `design/v2/about.pdf`. V1 is preserved in Git history (commit `2735bac` and earlier).
+The current site follows the approved site concept of November 2026 (a Claude design canvas): black sections broken up by light ones, the colourful "hope" buttons and accents, a text logo (option C) with the three-women icon used separately, and a safety strip with a quick exit button on every page. The earlier retail-only V2 design is in `design/v2/` and in Git history.
 
 Built with [Astro](https://astro.build) (static output), plain CSS tokens and self-hosted fonts (Archivo 800, Public Sans). No backend, no forms, no database, no analytics, no cookies, no third-party scripts.
 
@@ -31,17 +31,19 @@ Pages are emitted as `about.html` etc. and served at `/about`. `SeoHead.astro` s
 | Route | In primary nav | Indexed |
 | --- | --- | --- |
 | `/` | (logo) | yes |
+| `/who-we-support` | Who we support | yes |
+| `/how-we-help` | How we help | yes |
+| `/retail` | Retail | yes |
 | `/about` | About | yes |
-| `/programmes` | (Home "Our programmes" button) | yes |
-| `/beyond-the-tills` | (linked from How we help, Programmes, Partners) | yes |
-| `/partners` | For employers | yes |
-| `/sponsors` | Sponsors | yes |
+| `/partners` | Partners (partner logo band at the top) | yes |
 | `/lets-talk` | Talk to us (CTA) | yes |
-| `/privacy`, `/safeguarding`, `/accessibility` | footer | yes |
+| `/beyond-the-tills` | (linked from Retail: full programme details) | yes |
+| `/programmes`, `/sponsors` | (linked from older pages and Partners) | yes |
+| `/staying-safe-online`, `/privacy`, `/safeguarding`, `/accessibility` | footer | yes |
 | `/stories`, `/get-involved` | no, until genuine content exists | noindex |
 | `/404` | | noindex |
 
-"How we help" is an anchor on Home (`/#how-we-help`). Programme detail lives only on `/programmes`.
+Programme summaries live on `/how-we-help#programmes`; Beyond the Tills detail is on `/beyond-the-tills`.
 
 ## Where things live
 
@@ -53,7 +55,9 @@ Pages are emitted as `about.html` etc. and served at `/about`. `SeoHead.astro` s
 | Page copy | `src/content/pages/*.ts` |
 | Policy page copy | `src/pages/privacy.astro`, `safeguarding.astro`, `accessibility.astro` |
 | Design tokens, including the "hope" accent colours | `src/styles/tokens.css` |
-| Logo source and derived files | `design/brand/logo-source.png`, `src/assets/brand/`, `public/favicon-32.png`, `public/apple-touch-icon.png` |
+| Partner logos (Partners page band) | `src/config/partners.ts`, `src/assets/sponsors/` |
+| Text logo | `src/components/Logo.astro` |
+| Icon source and derived files | `design/brand/logo-source.png`, `src/assets/brand/`, `public/favicon-32.png`, `public/apple-touch-icon.png` |
 | Brand illustrations (sunrise hero, programme stand-ins, route icons) | `src/components/HopeHorizon.astro`, `ProgrammeArt.astro`, `RouteIcon.astro` |
 | Global styles and tones | `src/styles/base.css` |
 | Outstanding content | `docs/CONTENT-DEPENDENCIES.md` |
@@ -62,7 +66,9 @@ Pages are emitted as `about.html` etc. and served at `/about`. `SeoHead.astro` s
 
 **Add a photograph.** Save it as `src/assets/photos/<slot>.jpg` using a slot name from `src/config/photos.ts`, and write its `alt` there describing what it actually shows. Until a file exists the slot renders nothing. The build fails if a photo has no alt text. Documentary photography only; no stock images. Until a programme photo exists, `/programmes` shows a line-art illustration in its place, and About shows the sunrise illustration until the founder portrait exists.
 
-**Change the logo.** Replace `design/brand/logo-source.png` (white line art on black, same layout) and run `npm run brand`, then `npm run og`. If the layout differs, adjust the crop bands at the top of `scripts/brand-assets.mjs`.
+**Change the logo.** The logo is text, in `src/components/Logo.astro`. The three-women icon (footer, favicon, social image) comes from `design/brand/logo-source.png`: replace it and run `npm run brand`, then `npm run og`.
+
+**Add a partner logo.** Put the file in `src/assets/sponsors/` and add an entry to `src/config/partners.ts`. Only add logos the organisation has agreed to.
 
 **Add the consented quote on Home.** Fill `home.problem.quote` in `src/content/pages/home.ts` and set `consentConfirmed: true`.
 
@@ -72,8 +78,8 @@ Pages are emitted as `about.html` etc. and served at `/about`. `SeoHead.astro` s
 
 `scripts/check-content.mjs` (before build) fails on em dashes, retired taglines, mock-up alt text, filler text, or photos without alt text.
 
-`scripts/check-dist.mjs` (after build) fails if any page has a wrong canonical or `og:url`, missing metadata, a broken internal link or anchor, an image without meaningful alt text, placeholder text, a missing crisis strip or footer crisis panel, a missing footer policy link or company details, an unexpected phone/email link, insecure content, or a broken heading order. It also checks the sitemap and robots.txt.
+`scripts/check-dist.mjs` (after build) fails if any page has a wrong canonical or `og:url`, missing metadata, a broken internal link or anchor, an image without meaningful alt text, placeholder text, a missing crisis strip, quick exit button or footer crisis panel, a missing footer policy link or company details, an unexpected phone/email link, insecure content, or a broken heading order. It also checks the sitemap and robots.txt.
 
 ## Tone and claims
 
-"See the person first." is the only tagline. Nobody is ever asked to describe what happened. Shirley's is not an emergency service, therapy, trauma treatment or an investigator, and the site must not imply otherwise. Don't publish statistics, testimonials, partnerships or outcomes that haven't been verified.
+"See the person first." is the only tagline. Nobody is ever asked to describe what happened. Shirley's is not an emergency service, therapy, trauma treatment or an investigator, and the site must not imply otherwise. Every page keeps the safety strip (999, the Silent Solution, the National Domestic Abuse Helpline) and the quick exit button. Don't publish statistics, testimonials, partnerships or outcomes that haven't been verified.

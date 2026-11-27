@@ -1,6 +1,6 @@
 ---
 /**
- * Scrolling band of sponsor logos. The first copy of each logo is the real one (alt text,
+ * Scrolling band of logos (sponsors by default; pass `items` and `label` for partners). The first copy of each logo is the real one (alt text,
  * link, focusable); the repeats that make the loop seamless sit in aria-hidden items and
  * cannot be tabbed to, so screen readers hear each sponsor once.
  * It pauses on hover, on keyboard focus and with the pause button (WCAG 2.2.2), and
@@ -8,16 +8,19 @@
  */
 import { Image } from 'astro:assets';
 import { sponsors } from '../config/sponsors';
+import type { LogoItem } from '../config/partners';
+interface Props { items?: LogoItem[]; label?: string }
+const { items = sponsors, label = 'Our sponsors' } = Astro.props;
 
 // Enough repeats per set that one set is wider than the widest screen, then two sets so the
 // track can slide by exactly one set and start again without a jump.
-const repeats = Math.max(2, Math.ceil(8 / sponsors.length));
-const set = Array.from({ length: repeats }, () => sponsors).flat();
-const tiles = [...set, ...set].map((s, i) => ({ ...s, real: i < sponsors.length }));
+const repeats = Math.max(2, Math.ceil(8 / items.length));
+const set = Array.from({ length: repeats }, () => items).flat();
+const tiles = [...set, ...set].map((s, i) => ({ ...s, real: i < items.length }));
 ---
 <div class="band" data-sponsor-band>
   <div class="viewport">
-    <ul class="track" aria-label="Our sponsors">
+    <ul class="track" aria-label={label}>
       {tiles.map((t) => (
         <li class:list={['tile', { repeat: !t.real }]} aria-hidden={t.real ? undefined : 'true'}>
           {t.href ? (

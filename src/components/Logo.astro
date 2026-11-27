@@ -1,15 +1,32 @@
 ---
-/** Header logo lockup: the three walking figures and the name, white on the dark ground. */
-import { Image } from 'astro:assets';
-import lockup from '../assets/brand/logo-lockup.png';
-interface Props { href?: string }
-const { href = '/' } = Astro.props;
+/**
+ * Text logo (option C, chosen 27 November 2026): "Shirley's", a band of hope colour, then
+ * "Wellbeing CIC" in spaced capitals. The illustrated icon is never part of the logo;
+ * it appears separately (footer, favicon, social image).
+ */
+interface Props { href?: string; size?: 'header' | 'footer' }
+const { href = '/', size = 'header' } = Astro.props;
 ---
-<a class="logo" href={href}>
-  <Image src={lockup} alt="Shirley's Wellbeing CIC home" height={60} densities={[1, 2, 3]} loading="eager" class="logo-img" />
+<a class:list={['wordmark', `wordmark-${size}`]} href={href}>
+  <span class="wm-name">Shirley's</span>
+  <span class="wm-rule" aria-hidden="true"></span>
+  <span class="wm-sub">Wellbeing CIC</span>
+  {size === 'header' && <span class="visually-hidden">, home</span>}
 </a>
 <style>
-  .logo { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0.75rem; }
-  .logo-img { height: 60px; width: auto; }
-  @media (max-width: 480px) { .logo-img { height: 46px; } }
+  .wordmark { display: inline-flex; flex-direction: column; align-items: stretch; line-height: 1; color: #fff; text-decoration: none; padding-block: 0.75rem; }
+  .wm-name { font-family: var(--font-head); font-weight: 800; letter-spacing: -0.02em; }
+  .wm-rule { display: block; height: 3px; background: var(--dawn); }
+  .wm-sub { font-family: var(--font-head); font-weight: 500; text-transform: uppercase; letter-spacing: 0.32em; color: var(--dark-secondary); }
+  .wordmark-header .wm-name { font-size: 1.875rem; }
+  .wordmark-header .wm-rule { margin-top: 7px; }
+  .wordmark-header .wm-sub { font-size: 0.72rem; margin-top: 7px; }
+  .wordmark-footer { padding-block: 0; }
+  .wordmark-footer .wm-name { font-size: 1.625rem; }
+  .wordmark-footer .wm-rule { margin-top: 6px; }
+  .wordmark-footer .wm-sub { font-size: 0.66rem; margin-top: 7px; }
+  @media (max-width: 480px) {
+    .wordmark-header .wm-name { font-size: 1.625rem; }
+    .wordmark-header .wm-sub { font-size: 0.64rem; }
+  }
 </style>

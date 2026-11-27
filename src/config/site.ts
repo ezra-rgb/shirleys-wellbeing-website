@@ -12,7 +12,7 @@ export const site = {
   shortName: "Shirley's",
   // The only retained tagline (V2 mandate, section 3).
   tagline: 'See the person first.',
-  audience: 'For people in retail affected by violence and abuse at work',
+  audience: 'For anyone affected by violence and abuse, with a particular focus on women and girls',
   region: 'Solihull and the West Midlands',
   locationLine: 'Beginning locally in Solihull and the West Midlands.',
 
@@ -33,12 +33,19 @@ export const site = {
   },
 
   // Crisis signposting shown in the top strip and the footer panel on every page.
+  // Source: policeconduct.gov.uk, Silent Solution (checked 27 November 2026). Mobiles only.
+  silentSolution: "Can't speak? From a mobile, dial 999, then press 55 when asked.",
+  // Where the quick exit button sends the visitor. A neutral, everyday site.
+  quickExitUrl: 'https://www.bbc.co.uk/weather',
+
   crisis: {
     notEmergency: "Shirley's is not an emergency service",
     lines: [
       { label: 'In immediate danger', name: '999', href: 'tel:999' },
-      { label: 'Urgent but not an emergency', name: 'NHS 111', href: 'tel:111' },
+      // Source: refuge.org.uk and gov.uk, "0808 2000 247", free, 24 hours (checked 27 November 2026).
+      { label: 'National Domestic Abuse Helpline, 24 hours', name: '0808 2000 247', href: 'tel:+448082000247' },
       { label: 'Someone to talk to, any time', name: 'Samaritans 116 123', href: 'tel:116123' },
+      { label: 'Urgent but not an emergency', name: 'NHS 111', href: 'tel:111' },
       // Source: retailtrust.org.uk, "UK: 0808 801 0808", 24 hours (checked 7 October 2026).
       { label: 'Retail Trust helpline, 24 hours', name: '0808 801 0808', href: 'tel:+448088010808' },
     ],

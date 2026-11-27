@@ -7,6 +7,7 @@ export const expectations = {
   items: [
     { lead: 'You decide how much to share.', text: 'Saying nothing about what happened is completely fine.' },
     { lead: 'You can stop at any time.', text: 'No pressure to come back, and no explanation needed.' },
+    { lead: 'Your safety comes first.', text: "We'll agree with you how and when it's safe to get in touch." },
     { lead: "We'll tell you what happens next", text: 'before it happens.' },
     {
       // The full confidentiality terms and safeguarding exceptions are awaiting approval
@@ -23,6 +24,13 @@ export const supportRoutes = {
   intro:
     "These are specialist services run by other organisations. Shirley's doesn't provide them, but we can help you find the right one.",
   items: [
+    {
+      // Source: refuge.org.uk, checked 27 November 2026. Run by Refuge, for women; men are signposted separately by Refuge.
+      name: 'National Domestic Abuse Helpline',
+      text: 'Free, confidential support for women experiencing domestic abuse, and for friends, family and colleagues supporting someone. Run by Refuge, 24 hours a day.',
+      phone: { label: '0808 2000 247', href: 'tel:+448082000247' },
+      link: { label: 'Visit the helpline', href: 'https://nationaldahelpline.org.uk/' },
+    },
     {
       name: 'NHS Talking Therapies',
       text: 'Free NHS talking therapy for anxiety and depression in England. You can refer yourself.',

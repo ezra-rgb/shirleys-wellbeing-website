@@ -1,0 +1,38 @@
+---
+/**
+ * Staying safe online: general guidance on visiting this site safely, linked from every footer.
+ * General advice only; it points people to the National Domestic Abuse Helpline for advice
+ * about their own situation. Silent Solution source: policeconduct.gov.uk (checked 27 November 2026).
+ */
+import PolicyLayout from '../layouts/PolicyLayout.astro';
+import { site } from '../config/site';
+const helpline = site.crisis.lines.find((l) => l.href === 'tel:+448082000247');
+---
+<PolicyLayout
+  title="Staying safe online | Shirley's Wellbeing CIC"
+  description="How to visit this website more safely if you are worried someone may check your phone, computer or browsing history, and how to leave the site quickly."
+  heading="Staying safe online"
+  intro="If you're worried that someone may check your phone, tablet or computer, these steps can help you visit this website more safely."
+  updated="27 November 2026"
+>
+  <h2>Leave this site quickly</h2>
+  <p>The white "Leave this site quickly" button at the top of every page takes you straight to the BBC Weather website. It also replaces this site in your browser's back button, so pressing Back won't bring you here. On a keyboard, pressing Escape twice quickly does the same.</p>
+  <p>The quick exit button doesn't remove this site from your browsing history. The steps below can help with that.</p>
+
+  <h2>Use a private window</h2>
+  <p>Most browsers have a private or incognito mode. Pages you visit in a private window aren't saved in your history once you close it. Look in your browser's menu for "New private window" or "New incognito window".</p>
+
+  <h2>Clear your history</h2>
+  <p>If you've visited this site in a normal window, you can delete it from your browsing history. Your browser's settings or history menu will have an option to delete history for a single site or for a time period. Deleting all of your history may look unusual to someone who checks, so you may prefer to remove only the pages you want to keep private.</p>
+
+  <h2>Think about your devices</h2>
+  <ul>
+    <li>If you think someone can see your phone or computer, or has access to your accounts, use a device they can't get to, such as a friend's phone or a computer at a library or at work.</li>
+    <li>Calls and texts to us may show on your phone bill and in your call history.</li>
+    <li>If it isn't safe for us to call or text you back, tell us when you get in touch and we'll agree another way.</li>
+  </ul>
+
+  <h2>Getting help</h2>
+  <p>If you're in danger right now, call <a href="tel:999">999</a>. {site.silentSolution} Then follow the operator's instructions.</p>
+  {helpline && <p>For advice about staying safe, including with technology, the National Domestic Abuse Helpline is free and open 24 hours: <a href={helpline.href}>{helpline.name}</a>.</p>}
+</PolicyLayout>

@@ -14,7 +14,7 @@ import { join } from 'node:path';
 
 const SITE = 'https://www.shirleyswellbeingcic.co.uk';
 const DIST = 'dist';
-const ALLOWED_TEL = new Set(['tel:+447913204385', 'sms:+447913204385', 'tel:999', 'tel:111', 'tel:116123', 'tel:+448088010808']);
+const ALLOWED_TEL = new Set(['tel:+447913204385', 'sms:+447913204385', 'tel:999', 'tel:111', 'tel:116123', 'tel:+448088010808', 'tel:+448082000247']);
 const ALLOWED_MAIL = new Set(['mailto:Hello@ShirleyswellbeingCIC.co.uk']);
 const BANNED = [
   /People Change Everything/i, /Stronger People,? Brighter Communities/i, /People\.? Retail\.? Stronger Together/i,
@@ -96,9 +96,10 @@ for (const page of pages) {
 
   // Safety and footer
   if (!/aria-label="Urgent help"/.test(src)) fail(page, 'missing crisis strip');
+  if (!/data-quick-exit/.test(src)) fail(page, 'missing quick exit button');
   const footer = src.match(/<footer[\s\S]*<\/footer>/)?.[0] ?? '';
   if (!footer) fail(page, 'missing footer');
-  for (const needle of ['tel:999', 'tel:111', 'tel:116123', 'tel:+448088010808', "not an emergency service", 'href="/privacy"', 'href="/safeguarding"', 'href="/accessibility"', '17308401', 'B75 7LW']) {
+  for (const needle of ['tel:999', 'tel:+448082000247', 'tel:111', 'tel:116123', 'tel:+448088010808', "not an emergency service", 'href="/staying-safe-online"', 'href="/privacy"', 'href="/safeguarding"', 'href="/accessibility"', '17308401', 'B75 7LW']) {
     if (!decode(footer).includes(needle)) fail(page, `footer missing ${needle}`);
   }
 
@@ -116,7 +117,7 @@ for (const [, loc] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   if (loc.includes('.html')) problems.push(`sitemap: ${loc} contains .html`);
   if (!resolvePage(new URL(loc).pathname)) problems.push(`sitemap: ${loc} has no page`);
 }
-for (const req of ['/', '/about', '/programmes', '/beyond-the-tills', '/partners', '/sponsors', '/lets-talk', '/privacy', '/safeguarding', '/accessibility']) {
+for (const req of ['/', '/who-we-support', '/how-we-help', '/retail', '/staying-safe-online', '/about', '/programmes', '/beyond-the-tills', '/partners', '/sponsors', '/lets-talk', '/privacy', '/safeguarding', '/accessibility']) {
   if (!sitemap.includes(`<loc>${SITE}${req === '/' ? '/' : req}</loc>`)) problems.push(`sitemap missing ${req}`);
 }
 const robots = readFileSync(join(DIST, 'robots.txt'), 'utf8');

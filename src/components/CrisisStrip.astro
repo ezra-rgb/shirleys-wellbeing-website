@@ -1,18 +1,56 @@
 ---
-/** Slim crisis strip at the very top of every page. */
+/**
+ * Safety strip at the very top of every page: 999 and the Silent Solution, the National
+ * Domestic Abuse Helpline, and the quick exit button.
+ * Quick exit replaces this page in the browser history (so Back does not return here) and
+ * goes to a neutral site. Pressing Escape twice quickly does the same. Without JavaScript the
+ * button is still a plain link to the same site.
+ */
+import { site } from '../config/site';
+const helpline = site.crisis.lines.find((l) => l.href === 'tel:+448082000247');
 ---
 <aside class="crisis-strip tone-strip" aria-label="Urgent help">
   <div class="container crisis-inner">
-    <p>In danger right now? Call <a href="tel:999">999</a>.</p>
-    <p>Need to talk to someone tonight? Samaritans <a href="tel:116123">116 123</a>, any time.</p>
+    <p>In danger right now? Call <a href="tel:999">999</a>. <span class="silent">{site.silentSolution}</span></p>
+    <div class="crisis-right">
+      {helpline && <p class="helpline">Domestic Abuse Helpline, 24/7: <a href={helpline.href}>{helpline.name}</a></p>}
+      <a class="quick-exit" href={site.quickExitUrl} rel="noreferrer" data-quick-exit>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+        Leave this site quickly
+      </a>
+    </div>
   </div>
 </aside>
+<script>
+  const exit = document.querySelector<HTMLAnchorElement>('[data-quick-exit]');
+  if (exit) {
+    const leave = () => { window.location.replace(exit.href); };
+    exit.addEventListener('click', (e) => { e.preventDefault(); leave(); });
+    let last = 0;
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const now = Date.now();
+      if (now - last < 600) leave();
+      last = now;
+    });
+  }
+</script>
 <style>
   .crisis-strip { border-bottom: 1px solid var(--dark-rule); font-size: 0.875rem; line-height: 1.4; color: var(--dark-secondary); }
-  .crisis-inner { display: flex; justify-content: space-between; gap: 0.25rem 1.5rem; flex-wrap: wrap; padding-block: 0; }
+  .crisis-inner { display: flex; justify-content: space-between; align-items: center; gap: 0.25rem 1.5rem; flex-wrap: wrap; padding-block: 0.25rem; }
+  .crisis-right { display: flex; align-items: center; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
   p { margin: 0; line-height: 44px; }
   /* Padding gives a 44px target without adding visible space around the number. */
-  a { color: var(--dark-text); font-weight: 700; text-decoration: underline; text-decoration-color: var(--dark-rule); display: inline-block; line-height: 44px; padding-inline: 10px; margin-inline: -10px; }
-  a:hover { text-decoration-color: currentColor; }
-  @media (max-width: 640px) { .crisis-inner { flex-direction: column; padding-block: 0; gap: 0; } }
+  p a { color: var(--dark-text); font-weight: 700; text-decoration: underline; text-decoration-color: var(--dark-rule); display: inline-block; line-height: 44px; padding-inline: 10px; margin-inline: -10px; }
+  p a:hover { text-decoration-color: currentColor; }
+  .quick-exit { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 0.9rem; background: #fff; color: var(--dark-strip); font-weight: 700; text-decoration: none; border-radius: var(--radius-button); white-space: nowrap; }
+  .quick-exit:hover { background: var(--light-ground); }
+  .quick-exit:focus-visible { outline-color: var(--focus-light); }
+  @media (max-width: 1180px) { .helpline { display: none; } }
+  @media (max-width: 640px) {
+    .crisis-inner { flex-direction: column; align-items: stretch; gap: 0.25rem; padding-block: 0.5rem; }
+    p { line-height: 1.5; }
+    .silent { display: block; }
+    .quick-exit { justify-content: center; }
+  }
 </style>

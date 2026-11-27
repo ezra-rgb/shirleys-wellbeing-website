@@ -1,18 +1,19 @@
 /**
- * About page copy. Visual and copy source: design/v2/about.pdf, restructured per
- * the V2 mandate section 7 (story ends on the question; four commitments).
+ * About page copy. Originally from design/v2/about.pdf; broadened in the approved site concept
+ * (November 2026) to the wider mission: anyone affected by violence and abuse, led by a focus
+ * on women and girls, with retail as a strand. The story is unchanged.
  */
 export const about = {
   meta: {
-    title: "About Shirley's | Named after Shirley, built for the person behind the till",
+    title: "About Shirley's | Named after Shirley, built for the person afterwards",
     description:
-      "Shirley's Wellbeing CIC is a community interest company for retail workers dealing with the aftermath of abuse, threats and violence at work. What we are, what we're not, and how we work.",
+      "Shirley's Wellbeing CIC is a community interest company for people dealing with the aftermath of violence and abuse, with a particular focus on women and girls. What we are, what we're not, and how we work.",
   },
   hero: {
     eyebrow: 'People always first',
-    title: 'Named after Shirley. Built for the person behind the till.',
+    title: 'Named after Shirley. Built for the person afterwards.',
     lead:
-      "Shirley's Wellbeing CIC is a community interest company for retail workers dealing with the aftermath of abuse, threats and violence at work.",
+      "Shirley's Wellbeing CIC is a community interest company for people dealing with the aftermath of violence and abuse, with a particular focus on women and girls, and a dedicated strand for people in retail.",
   },
   story: {
     heading: 'Our story',
@@ -28,10 +29,10 @@ export const about = {
     are: {
       label: 'We are',
       items: [
-        'Group support, movement and conversation for people affected by violence and abuse at work',
-        'A route to specialist help when someone needs more, including NHS Talking Therapies and their GP',
+        'Group support, movement and conversation for people affected by violence and abuse',
+        'A route to specialist help when someone needs more, including domestic abuse services, NHS Talking Therapies and their GP',
         'Support for managers and supervisors, who are often both targets and the people expected to help',
-        'A partner to employers, alongside the support they already offer',
+        'A partner to employers and organisations, alongside the support they already offer',
       ],
     },
     not: {
@@ -46,12 +47,13 @@ export const about = {
   },
   approach: {
     heading: 'How we work',
-    lead: "We're starting small and local, in Solihull and the West Midlands, so we can get it right before we grow.",
+    subheading: 'Starting small and local, to get it right.',
+    lead: "We're starting in Solihull and the West Midlands, so we can get it right before we grow.",
     commitments: [
-      { title: 'Grounded in evidence.', text: 'Our programmes follow what the research says helps after a difficult experience, and avoid what can make things worse.' },
-      { title: 'Built with retail workers.', text: 'Our 2026 survey of retail staff shaped what we offer, and their feedback keeps shaping it.' },
-      { title: 'Measured honestly.', text: "We track wellbeing, confidence and help-seeking before and after, and we'll publish what we find." },
-      { title: 'Safe by design.', text: "You choose how much to share, you can opt out at any point, and we'll always tell you what happens next." },
+      { title: 'Grounded in evidence', text: 'Our programmes follow what the research says helps after a difficult experience, and avoid what can make things worse.' },
+      { title: 'Built with the people we support', text: 'Our 2026 survey of retail staff shaped our first programmes, and feedback keeps shaping what we offer.' },
+      { title: 'Measured honestly', text: "We track wellbeing, confidence and help-seeking before and after, and we'll publish what we find." },
+      { title: 'Safe by design', text: "You choose how much to share, you can opt out at any point, and we'll always tell you what happens next." },
     ],
   },
   values: {

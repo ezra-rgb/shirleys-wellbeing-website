@@ -17,6 +17,7 @@ export const letsTalk = {
   who: {
     heading: 'Who can get in touch',
     items: [
+      { id: 'anyone-affected', title: 'Anyone affected by violence or abuse', text: 'Whoever you are and wherever it happened, at home, at work or anywhere else. Our work is led by a focus on women and girls, and everyone is welcome.' },
       { id: 'people-in-retail', title: 'People in retail', text: 'Anyone who works or has worked in retail, in any role, including managers and supervisors who are often both targets and the people expected to help.' },
       { id: 'employers', title: 'Employers and retailers', text: 'Organisations interested in referrals, commissioned programmes, consultation or support for managers and staff, alongside the support you already offer.' },
       { id: 'partners', title: 'Community and professional partners', text: 'Organisations interested in collaboration, referral pathways, specialist support or community activity.' },
