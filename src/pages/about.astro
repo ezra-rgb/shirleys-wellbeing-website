@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Photo from '../components/Photo.astro';
 import { hasPhoto } from '../lib/photos';
 import { about } from '../content/pages/about';
-const { hero, story, areNot, approach, values } = about;
+const { hero, story, team, areNot, approach, values } = about;
 const withPortrait = hasPhoto('about-founder');
 const approachHues = ['sun', 'coral', 'sky', 'lilac'];
 const valueHues = ['sun', 'coral', 'sky', 'leaf'];
@@ -29,6 +29,22 @@ const valueHues = ['sun', 'coral', 'sky', 'leaf'];
         <p class="story-question">{story.question}</p>
         <span class="dawn-rule"></span>
       </div>
+    </div>
+  </section>
+
+  <!-- Who we are (light) -->
+  <section id="who-we-are" class="tone-alt section" aria-labelledby="team-title">
+    <div class="container">
+      <h2 id="team-title">{team.heading}</h2>
+      <ul class="team grid-2">
+        {team.people.map((p, i) => (
+          <li class:list={['card tone-card top-band', `hue-${['sun', 'sky'][i % 2]}`]}>
+            <h3 class="card-title">{p.name}</h3>
+            {p.role && <p class="small team-role">{p.role}</p>}
+            {p.linkedin && <p class="team-link"><a href={p.linkedin} rel="noopener">{p.name} on LinkedIn</a></p>}
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -89,6 +105,10 @@ const valueHues = ['sun', 'coral', 'sky', 'leaf'];
   .story-first { font-size: var(--fs-lead); color: var(--head); }
   .story-lead-in { margin-top: 2rem; margin-bottom: 0.5rem; }
   .story-question { font-family: var(--font-head); font-weight: 800; font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem); line-height: 1.08; letter-spacing: -0.03em; color: var(--head); max-width: 16ch; margin: 0; }
+  .team { list-style: none; margin-top: var(--space-4); }
+  .team-role { margin: 0; }
+  .team-link { margin: 0.5rem 0 0; }
+  .team-link a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline; }
   .col-label { font-size: 1.375rem; margin-bottom: 0.75rem; }
   .value-name { font-size: clamp(1.75rem, 1.5rem + 0.8vw, 2.125rem); color: #fff; margin-bottom: 0.4rem; }
   @media (max-width: 900px) { .story-split { grid-template-columns: minmax(0, 1fr); } }

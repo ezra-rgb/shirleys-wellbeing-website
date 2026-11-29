@@ -5,6 +5,7 @@
 <title>OG image source</title>
 <style>
   @font-face { font-family: 'Archivo'; font-weight: 800; src: url('../node_modules/@fontsource/archivo/files/archivo-latin-800-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Archivo'; font-weight: 500; src: url('../node_modules/@fontsource/archivo/files/archivo-latin-500-normal.woff2') format('woff2'); }
   @font-face { font-family: 'Public Sans'; font-weight: 100 900; src: url('../node_modules/@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2') format('woff2'); }
   html, body { margin: 0; width: 1200px; height: 630px; background: #121417; overflow: hidden; }
   .frame { box-sizing: border-box; width: 1200px; height: 630px; padding: 64px 72px 0 84px; display: grid; grid-template-columns: 1fr 360px; gap: 48px; position: relative; }
@@ -13,19 +14,27 @@
   h1 { font-family: 'Archivo'; font-weight: 800; font-size: 76px; line-height: 1.0; letter-spacing: -0.035em; color: #ECEAE4; margin: 0 0 32px; }
   .tag { font-family: 'Public Sans'; font-weight: 700; font-size: 26px; color: #D9A441; margin: 0; }
   .url { font-family: 'Public Sans'; font-size: 22px; color: #A8ADB5; margin: 8px 0 0; }
-  .logo { align-self: center; width: 360px; padding-bottom: 40px; }
+  .side { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 44px; padding-bottom: 40px; }
+  .mark { width: 300px; }
+  .wm { display: inline-flex; flex-direction: column; color: #fff; line-height: 1; }
+  .wm-name { font-family: 'Archivo'; font-weight: 800; font-size: 64px; letter-spacing: -0.02em; }
+  .wm-rule { height: 6px; margin-top: 12px; background: linear-gradient(90deg, #b39ddb, #7fb4e0 25%, #86c29a 50%, #f2b544 75%, #e8846b); }
+  .wm-sub { font-family: 'Archivo'; font-weight: 500; font-size: 18px; letter-spacing: 0.32em; text-transform: uppercase; color: #c9ccd1; margin-top: 12px; }
   .dawn { position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background: linear-gradient(90deg, #b39ddb, #7fb4e0 25%, #86c29a 50%, #f2b544 75%, #e8846b); }
 </style>
 </head>
 <body>
   <div class="frame">
     <div class="text">
-      <p class="eyebrow">For people in retail affected by violence and abuse at work</p>
-      <h1>It happened at work. It's still with you.</h1>
+      <p class="eyebrow">For anyone affected by violence and abuse</p>
+      <h1>It happened. It's still with you.</h1>
       <p class="tag">See the person first.</p>
       <p class="url">shirleyswellbeingcic.co.uk</p>
     </div>
-    <img class="logo" src="../src/assets/brand/logo-stacked.png" alt="">
+    <div class="side">
+      <img class="mark" src="../src/assets/brand/logo-mark.png" alt="">
+      <div class="wm"><span class="wm-name">Shirley's</span><span class="wm-rule"></span><span class="wm-sub">Wellbeing CIC</span></div>
+    </div>
     <div class="dawn"></div>
   </div>
 </body>

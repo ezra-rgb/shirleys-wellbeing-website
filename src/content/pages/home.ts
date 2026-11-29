@@ -57,7 +57,7 @@ export const home = {
       { title: 'BE SUPPORTED', text: 'Help finding the right next step when you need more, including specialist domestic abuse services, NHS Talking Therapies and your GP.' },
       { title: 'MOVE', text: 'Group movement and accessible fitness at your own pace.', strong: 'For wellbeing, not a replacement for therapy.' },
     ],
-    comingSoon: 'More support designed with and for women and girls is on the way.',
+    comingSoon: "We're designing more support with and for women and girls. Register your interest to hear first when new groups open.",
     register: { label: 'Register your interest', href: '/lets-talk#get-in-touch' },
     more: { label: 'All the ways we help', href: '/how-we-help' },
   },
@@ -69,8 +69,8 @@ export const home = {
     primaryCta: { label: 'Retail support', href: '/retail' },
     secondaryCta: { label: 'For employers', href: '/partners' },
     stats: [
-      { figure: '1,600', text: 'incidents of violence and abuse against UK retail staff every day', source: 'BRC Crime Report 2026', href: 'https://brc.org.uk/news-and-events/news/operations/2026/ungated/brc-crime-report-2026/' },
-      { figure: '71%', text: 'of the retail workers we surveyed were offered no support afterwards', source: "Shirley's survey of 42 retail workers, 2026" },
+      { figure: '1,600', text: 'incidents of violence and abuse against UK retail staff every day', source: 'BRC Crime Survey 2026 (2024/25 data)', href: 'https://brc.org.uk/news-and-events/news/operations/2026/ungated/brc-crime-report-2026/' },
+      { figure: '71%', text: 'of the retail workers we surveyed were offered no support afterwards', source: '(our survey of 42 retail workers, 2026)' },
     ],
   },
 };

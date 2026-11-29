@@ -18,6 +18,7 @@ const jsonLd = {
   email: site.contact.email,
   telephone: site.contact.phoneHref.replace('tel:', ''),
   areaServed: site.region,
+  ...(site.social.linkedin ? { sameAs: [site.social.linkedin] } : {}),
   ...(site.legal.companyNumber ? { identifier: `Companies House ${site.legal.companyNumber}` } : {}),
 };
 ---
@@ -40,7 +41,7 @@ const jsonLd = {
 <meta property="og:image" content={ogImage} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Shirley's Wellbeing CIC. For people in retail affected by violence and abuse at work. See the person first." />
+<meta property="og:image:alt" content="Shirley's Wellbeing CIC. For anyone affected by violence and abuse. It happened. It's still with you. See the person first." />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />

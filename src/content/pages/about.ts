@@ -24,6 +24,14 @@ export const about = {
     closingLead: 'That combination shaped one question:',
     question: 'What happens to the person afterwards?',
   },
+  // Who we are. LinkedIn links render only once a URL is supplied.
+  team: {
+    heading: 'Who we are',
+    people: [
+      { name: 'Denise Sutherland', role: 'Founder', linkedin: '' },
+      { name: 'Kim Jenkins', role: '', linkedin: '' },
+    ],
+  },
   areNot: {
     heading: "What we are, and what we're not",
     are: {

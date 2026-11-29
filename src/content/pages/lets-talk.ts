@@ -7,7 +7,7 @@ export const letsTalk = {
   meta: {
     title: "Talk to us | Shirley's Wellbeing CIC",
     description:
-      "Call, text or email Shirley's Wellbeing CIC on 07913 204385 or Hello@ShirleyswellbeingCIC.co.uk. You don't need to explain why you're getting in touch. Not an emergency service: in danger, call 999.",
+      "Call, text or email Shirley's Wellbeing CIC on 07913 204385 or hello@shirleyswellbeingcic.co.uk. You don't need to explain why you're getting in touch. Not an emergency service: in danger, call 999.",
   },
   hero: {
     eyebrow: 'Talk to us',

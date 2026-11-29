@@ -38,7 +38,7 @@ export const btt = {
     items: [
       { figure: '95%', text: 'of respondents had experienced abuse at work.' },
       { figure: '45%', text: 'said abuse had affected their mental health.' },
-      { figure: '71%', text: 'said they were offered no support after an incident.' },
+      { figure: '71%', text: 'said they were offered no support after an incident (our survey of 42 retail workers, 2026).' },
     ],
   },
   who: {

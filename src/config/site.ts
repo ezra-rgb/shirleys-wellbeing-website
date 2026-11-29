@@ -20,15 +20,16 @@ export const site = {
     phoneDisplay: '07913 204385',
     phoneHref: 'tel:+447913204385',
     smsHref: 'sms:+447913204385',
-    email: 'Hello@ShirleyswellbeingCIC.co.uk',
-    emailHref: 'mailto:Hello@ShirleyswellbeingCIC.co.uk',
+    email: 'hello@shirleyswellbeingcic.co.uk',
+    emailHref: 'mailto:hello@shirleyswellbeingcic.co.uk',
   },
 
   // Source: Companies House, company 17308401 (checked 7 October 2026).
   legal: {
     companyNumber: '17308401',
     placeOfRegistration: 'England and Wales',
-    registeredOffice: '10 Fowler Road, Sutton Coldfield, England, B75 7LW',
+    // The full Companies House street address is treated as private, so only the town is shown.
+    registeredOffice: 'Sutton Coldfield',
     companiesHouseUrl: 'https://find-and-update.company-information.service.gov.uk/company/17308401',
   },
 
@@ -49,6 +50,11 @@ export const site = {
       // Source: retailtrust.org.uk, "UK: 0808 801 0808", 24 hours (checked 7 October 2026).
       { label: 'Retail Trust helpline, 24 hours', name: '0808 801 0808', href: 'tel:+448088010808' },
     ],
+  },
+
+  // Social profiles shown in the footer. Empty string = not supplied, nothing renders.
+  social: {
+    linkedin: '',
   },
 
   copyrightYear: new Date().getFullYear(),

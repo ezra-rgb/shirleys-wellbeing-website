@@ -26,7 +26,7 @@ export const whoWeSupport = {
     ],
     includesHeading: 'It includes',
     includes: ['Domestic abuse', 'Coercive control', 'Sexual violence', 'Stalking', 'Harassment', 'Abuse online'],
-    comingSoon: 'More support designed with and for women and girls is on the way.',
+    comingSoon: "We're designing more support with and for women and girls. Register your interest to hear first when new groups open.",
     register: { label: 'Register your interest', href: '/lets-talk#get-in-touch' },
   },
   anyone: {

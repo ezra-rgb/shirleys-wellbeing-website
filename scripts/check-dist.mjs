@@ -15,7 +15,7 @@ import { join } from 'node:path';
 const SITE = 'https://www.shirleyswellbeingcic.co.uk';
 const DIST = 'dist';
 const ALLOWED_TEL = new Set(['tel:+447913204385', 'sms:+447913204385', 'tel:999', 'tel:111', 'tel:116123', 'tel:+448088010808', 'tel:+448082000247']);
-const ALLOWED_MAIL = new Set(['mailto:Hello@ShirleyswellbeingCIC.co.uk']);
+const ALLOWED_MAIL = new Set(['mailto:hello@shirleyswellbeingcic.co.uk']);
 const BANNED = [
   /People Change Everything/i, /Stronger People,? Brighter Communities/i, /People\.? Retail\.? Stronger Together/i,
   /You are more than your job/i, /mock-?up/i, /lorem ipsum/i, /\bTODO\b/, /PLACEHOLDER/i, /\[(?:NUMBER|Registered|Photo|confirm|number|Role|A short)[^\]]*\]/,
@@ -99,7 +99,7 @@ for (const page of pages) {
   if (!/data-quick-exit/.test(src)) fail(page, 'missing quick exit button');
   const footer = src.match(/<footer[\s\S]*<\/footer>/)?.[0] ?? '';
   if (!footer) fail(page, 'missing footer');
-  for (const needle of ['tel:999', 'tel:+448082000247', 'tel:111', 'tel:116123', 'tel:+448088010808', "not an emergency service", 'href="/staying-safe-online"', 'href="/privacy"', 'href="/safeguarding"', 'href="/accessibility"', '17308401', 'B75 7LW']) {
+  for (const needle of ['tel:999', 'tel:+448082000247', 'tel:111', 'tel:116123', 'tel:+448088010808', "not an emergency service", 'href="/staying-safe-online"', 'href="/privacy"', 'href="/safeguarding"', 'href="/accessibility"', '17308401', 'Registered office: Sutton Coldfield']) {
     if (!decode(footer).includes(needle)) fail(page, `footer missing ${needle}`);
   }
 

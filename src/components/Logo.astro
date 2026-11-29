@@ -7,11 +7,10 @@
 interface Props { href?: string; size?: 'header' | 'footer' }
 const { href = '/', size = 'header' } = Astro.props;
 ---
-<a class:list={['wordmark', `wordmark-${size}`]} href={href}>
+<a class:list={['wordmark', `wordmark-${size}`]} href={href} aria-label={size === 'header' ? "Shirley's Wellbeing CIC, home" : undefined}>
   <span class="wm-name">Shirley's</span>
   <span class="wm-rule" aria-hidden="true"></span>
   <span class="wm-sub">Wellbeing CIC</span>
-  {size === 'header' && <span class="visually-hidden">, home</span>}
 </a>
 <style>
   .wordmark { display: inline-flex; flex-direction: column; align-items: stretch; line-height: 1; color: #fff; text-decoration: none; padding-block: 0.75rem; }
