@@ -29,7 +29,7 @@ export const about = {
     heading: 'Who we are',
     people: [
       { name: 'Denise Sutherland', role: 'Founder', linkedin: '' },
-      { name: 'Kim Jenkins', role: '', linkedin: '' },
+      { name: 'Kim Jenkins', role: 'Director', linkedin: '' },
     ],
   },
   areNot: {
