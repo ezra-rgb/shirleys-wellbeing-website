@@ -28,7 +28,7 @@ export const about = {
   team: {
     heading: 'Who we are',
     people: [
-      { name: 'Denise Sutherland', role: 'Founder', linkedin: '' },
+      { name: 'Denise Sutherland', role: 'Founder and Director', linkedin: 'https://www.linkedin.com/in/denise-sutherland-122b32307/' },
       { name: 'Kim Jenkins', role: 'Director', linkedin: '' },
     ],
   },

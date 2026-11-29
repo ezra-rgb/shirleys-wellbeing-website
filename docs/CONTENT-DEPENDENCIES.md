@@ -82,7 +82,7 @@ The owner repositioned Shirley's: support for anyone affected by violence and ab
 
 ## 12. Review fixes (29 November 2026)
 - **Social image** (`scripts/og-image.html`, rebuilt with `npm run og`): now "For anyone affected by violence and abuse / It happened. It's still with you. / See the person first.", with the text logo and the icon shown separately. Alt text updated in `SeoHead.astro`.
-- **LinkedIn: URLs still needed.** The footer link (`site.social.linkedin` in `src/config/site.ts`) and the About "Who we are" links for Denise Sutherland and Kim Jenkins (`src/content/pages/about.ts`) render only once a URL is filled in.
+- **LinkedIn: URLs still needed.** The footer link (`site.social.linkedin` in `src/config/site.ts`) and the About "Who we are" links for Kim Jenkins (Denise Sutherland's added 29 November 2026) (`src/content/pages/about.ts`) render only once a URL is filled in.
 - **BRC citation** now reads "BRC Crime Survey 2026 (2024/25 data)" at the owner's request. The BRC page linked is titled "BRC Crime Report 2026"; check the name matches.
 - **Registered office** now shows the town only (Sutton Coldfield), because the street address is private. UK trading disclosure rules (Companies Act 2006, 2015 Regulations) require a company website to show the full registered office address. The usual fix is to move the registered office to a registered office service and publish that address.
 - **Email** shown in lower case: hello@shirleyswellbeingcic.co.uk.
