@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Photo from '../components/Photo.astro';
+import { Image } from 'astro:assets';
 import { hasPhoto } from '../lib/photos';
 import { about } from '../content/pages/about';
 const { hero, story, team, areNot, approach, values } = about;
@@ -39,9 +40,12 @@ const valueHues = ['sun', 'coral', 'sky', 'leaf'];
       <ul class="team grid-2">
         {team.people.map((p, i) => (
           <li class:list={['card tone-card top-band', `hue-${['sun', 'sky'][i % 2]}`]}>
-            <h3 class="card-title">{p.name}</h3>
-            {p.role && <p class="small team-role">{p.role}</p>}
-            {p.linkedin && <p class="team-link"><a href={p.linkedin} rel="noopener">{p.name} on LinkedIn</a></p>}
+            {p.photo && <Image src={p.photo} alt={p.photoAlt} width={96} height={96} densities={[1, 2]} class="team-photo" />}
+            <div>
+              <h3 class="card-title">{p.name}</h3>
+              {p.role && <p class="small team-role">{p.role}</p>}
+              {p.linkedin && <p class="team-link"><a href={p.linkedin} rel="noopener">{p.name} on LinkedIn</a></p>}
+            </div>
           </li>
         ))}
       </ul>
@@ -106,6 +110,8 @@ const valueHues = ['sun', 'coral', 'sky', 'leaf'];
   .story-lead-in { margin-top: 2rem; margin-bottom: 0.5rem; }
   .story-question { font-family: var(--font-head); font-weight: 800; font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem); line-height: 1.08; letter-spacing: -0.03em; color: var(--head); max-width: 16ch; margin: 0; }
   .team { list-style: none; margin-top: var(--space-4); }
+  .team > li { display: flex; align-items: center; gap: 1.25rem; }
+  .team-photo { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
   .team-role { margin: 0; }
   .team-link { margin: 0.5rem 0 0; }
   .team-link a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline; }

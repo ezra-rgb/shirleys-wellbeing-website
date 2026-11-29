@@ -3,6 +3,8 @@
  * (November 2026) to the wider mission: anyone affected by violence and abuse, led by a focus
  * on women and girls, with retail as a strand. The story is unchanged.
  */
+import denisePhoto from '../../assets/team/denise-sutherland.jpg';
+
 export const about = {
   meta: {
     title: "About Shirley's | Named after Shirley, built for the person afterwards",
@@ -24,12 +26,19 @@ export const about = {
     closingLead: 'That combination shaped one question:',
     question: 'What happens to the person afterwards?',
   },
-  // Who we are. LinkedIn links render only once a URL is supplied.
+  // Who we are. LinkedIn links and photos render only once supplied.
+  // Denise's photo is her LinkedIn profile picture (200 x 200), used with her permission, 29 November 2026.
   team: {
     heading: 'Who we are',
     people: [
-      { name: 'Denise Sutherland', role: 'Founder and Director', linkedin: 'https://www.linkedin.com/in/denise-sutherland-122b32307/' },
-      { name: 'Kim Jenkins', role: 'Director', linkedin: '' },
+      {
+        name: 'Denise Sutherland',
+        role: 'Founder and Director',
+        linkedin: 'https://www.linkedin.com/in/denise-sutherland-122b32307/',
+        photo: denisePhoto,
+        photoAlt: 'Denise Sutherland smiling, in a white shirt',
+      },
+      { name: 'Kim Jenkins', role: 'Director', linkedin: '', photo: undefined, photoAlt: '' },
     ],
   },
   areNot: {
