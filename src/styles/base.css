@@ -26,7 +26,7 @@ strong { font-weight: 650; }
 /* Tones: each section sets its ground and the colours text uses on it. */
 .tone-dark, .tone-panel, .tone-strip {
   --head: var(--dark-text); --body: var(--dark-secondary); --caption: var(--dark-caption);
-  --eyebrow: var(--amber); --rule: var(--dark-rule); --link: var(--dark-text); --focus: var(--focus-light);
+  --eyebrow: var(--amber-on-dark); --rule: var(--dark-rule); --link: var(--dark-text); --focus: var(--focus-light);
   color: var(--body);
 }
 .tone-dark { background: var(--dark-page); --ground: var(--dark-page); }

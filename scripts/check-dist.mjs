@@ -60,7 +60,7 @@ for (const page of pages) {
   }
   if (!/<title>[^<]{10,}<\/title>/.test(src)) fail(page, 'missing or short <title>');
   if (!tags(src, 'meta').some((t) => /name="description"/.test(t) && (attr(t, 'content') ?? '').length > 50)) fail(page, 'missing meta description');
-  if (!/<meta name="theme-color" content="#121417"/.test(src)) fail(page, 'theme-color is not #121417');
+  if (!/<meta name="theme-color" content="#145e70"/.test(src)) fail(page, 'theme-color is not #145e70');
   if (!/<html lang="en-GB"/.test(src)) fail(page, 'missing lang="en-GB"');
 
   // Links
