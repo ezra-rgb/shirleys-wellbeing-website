@@ -50,11 +50,11 @@ export const home = {
     ],
     closing: "Many women live with abuse for years before anyone notices. If that's you, you're not too late, and you're not on your own.",
   },
-  // TODO: confirm the outreach places with the directors before going live.
+  // Outreach places confirmed by the owner, 6 December 2026.
   comeToYou: {
     eyebrow: 'We come to you',
     heading: 'We come to you.',
-    text: "Most of the women we support didn't come looking for help. Help came to them. We go to the places women already are: council-run childcare and nurseries, women's groups, and our own events in Solihull. Or get in touch by phone, text or email, without needing to explain why.",
+    text: "Most of the women we support didn't come looking for help. Help came to them. We go to the places women already are: council-run childcare and nurseries, women's groups, and our own events in Solihull and the West Midlands. Or get in touch by phone, text or email, without needing to explain why.",
     cta: { label: 'Talk to us', href: '/lets-talk' },
   },
   help: {

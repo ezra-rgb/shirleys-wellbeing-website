@@ -29,7 +29,7 @@ export const howWeHelp = {
     heading: 'Structured support, when you want it.',
     items: [
       { status: 'Coming soon', title: 'Support for women and girls', text: 'Programmes designed with and for women and girls affected by violence. Details to follow.', link: { label: 'Register your interest', href: '/lets-talk#get-in-touch' }, hue: 'lilac' },
-      { status: 'Register your interest', title: 'Beyond the Tills', text: 'A 12-week wellbeing and recovery programme for people in retail still feeling the effects of violence or abuse at work.', link: { label: 'Retail support', href: '/retail' }, hue: 'sun' },
+      { status: 'Register your interest', title: 'Beyond the Tills', text: 'A 12-week course, in person and online, for shop-floor staff and supervisors living with the effects of abuse, threats or violence at work. Managers have their own sessions, and owners can have one-to-one support.', link: { label: 'Retail support', href: '/retail' }, hue: 'sun' },
       { status: 'Piloting now', title: 'MOVE', text: 'Weekly movement sessions with music, for every fitness level. A way to feel better in your body and spend time with people who understand.', link: { label: 'Ask about MOVE', href: '/lets-talk#get-in-touch' }, hue: 'leaf' },
     ],
   },

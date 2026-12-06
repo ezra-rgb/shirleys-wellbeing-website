@@ -5,6 +5,10 @@
  * (including one-to-one for owners and managers), confidentiality for staff, self-referrals and
  * employers, and every call to action going to Talk to us.
  * No prices, and no specific venues or times: each group's arrangements are set group by group.
+ * December 2026: updated to the new course format (Business Plan 2027 to 2032): 12 weeks, in person
+ * and online; 8 weeks of group support and one-to-one check-ins, then four weekly one-hour fitness
+ * sessions. Shop-floor staff and supervisors together, managers have their own sessions, owners can
+ * have one-to-one support.
  * Every figure was checked against its source on 7 October 2026; see docs/CONTENT-DEPENDENCIES.md.
  */
 const talk = '/lets-talk#get-in-touch';
@@ -13,13 +17,13 @@ export const btt = {
   meta: {
     title: "Beyond the Tills | Shirley's Wellbeing CIC",
     description:
-      'A 12-week wellbeing and recovery programme for people in retail affected by violence or abuse at work: group support for staff and managers, or one to one for owners. You do not have to tell us what happened.',
+      'A 12-week course, in person and online, for people in retail living with the effects of abuse, threats or violence at work. Group support, fitness sessions, and one to one for owners. You do not have to tell us what happened.',
   },
   hero: {
     eyebrow: 'Beyond the Tills',
     status: 'Register your interest',
     title: 'Support for what happens after the incident.',
-    lead: 'A 12-week wellbeing and recovery programme for people in retail who are still feeling the effects of violence or abuse at work. For shop-floor staff, for managers and supervisors, and for owners and managers who would rather have one-to-one support.',
+    lead: 'A 12-week course for shop-floor staff and supervisors living with the effects of abuse, threats or violence at work. It runs in person and online, so you can join from home, after a shift or on a break. Managers have their own sessions, and owners can have one-to-one support.',
     sub: 'Building confidence, coping, connection and your next steps.',
     promise: 'You do not have to tell us what happened.',
     primaryCta: { label: 'Register your interest', href: talk },
@@ -48,18 +52,18 @@ export const btt = {
     routes: [
       {
         tag: 'Group',
-        title: 'Staff',
-        text: 'For shop-floor and front-line retail workers dealing with the ongoing effects of violence or abuse at work. Weekly group sessions with people who understand the job, plus six one-to-one coaching sessions.',
+        title: 'Staff and supervisors',
+        text: 'For shop-floor staff and supervisors dealing with the ongoing effects of violence or abuse at work. Eight weeks of group support with people who understand the job, with one-to-one check-ins, then four weekly one-hour fitness sessions.',
       },
       {
-        tag: 'Group',
-        title: 'Managers and supervisors',
-        text: 'For managers and supervisors who may be dealing with their own experiences while also supporting their team. A separate group, so you can speak openly, plus six one-to-one coaching sessions.',
+        tag: 'Their own sessions',
+        title: 'Managers',
+        text: 'For managers who may be dealing with their own experiences while also supporting their team. Managers have their own sessions, so you can speak openly.',
       },
       {
-        tag: 'One to one · New',
-        title: 'Owners and managers',
-        text: 'For owners and managers of retail units and outlets whose staff have experienced violence or abuse, and who would rather have personal support than join a group. The same 12 weeks, one to one, at times that fit around running a business.',
+        tag: 'One to one',
+        title: 'Owners',
+        text: 'For owners of retail units and outlets whose staff have experienced violence or abuse, and who would rather have personal support than join a group. The same 12 weeks, one to one, at times that fit around running a business.',
         link: { label: 'About one-to-one support', href: '#one-to-one' },
       },
     ],
@@ -79,7 +83,7 @@ export const btt = {
       "A short call with a coach to explain what happens, agree your goals and check this is the right support for you right now. If you need urgent or clinical help first, we'll help you get it, and you can join later.",
   },
   oneToOne: {
-    eyebrow: 'One-to-one support for owners and managers',
+    eyebrow: 'One-to-one support for owners',
     heading: "When it's your shop, it's your worry too.",
     lead: 'If you own or run a shop and someone on your team has been attacked, threatened or abused, you can be left carrying it: for them, for the business and for yourself. Not everyone wants to talk about that in a group. Beyond the Tills one-to-one gives you the same 12 weeks of support, personally, with a coach who understands retail.',
     coversHeading: 'What it covers',
@@ -102,22 +106,20 @@ export const btt = {
   },
   what: {
     heading: 'What happens over 12 weeks.',
-    lead: "One group session a week, plus one-to-one coaching. Or, if you're an owner or manager who prefers it, all one to one. You never have to share your incident.",
+    lead: "Eight weeks of group support and one-to-one check-ins lead into four weekly one-hour fitness sessions. It runs in person and online. Owners can have the 12 weeks one to one instead. You never have to share your incident.",
     cards: [
-      { title: 'MOVE', text: 'Weekly non-contact boxercise to support physical wellbeing, confidence and routine. You can step out, slow down or take a seated option at any time.' },
-      { title: 'TALK', text: 'Practical workshops and fictional workplace scenarios to build confidence, awareness and communication. Nobody has to take a turn.' },
+      { title: 'Group support', text: 'Eight weeks of group sessions with people who understand the job, in person or online. Practical workshops and made-up workplace scenarios build confidence. Nobody has to take a turn.' },
+      { title: 'One-to-one check-ins', text: 'Individual check-ins alongside the group weeks. Support, not therapy.' },
+      { title: 'Fitness', text: 'Four weekly one-hour fitness sessions after the group weeks, for wellbeing, confidence and routine. You can step out, slow down or take a seated option at any time.' },
       { title: 'Your crisis pack', text: 'A personal set of practical tools and strategies, built up over the 12 weeks, to help you recognise what you need and what to do when things feel difficult.' },
-      { title: '1:1 support', text: 'Six fortnightly individual coaching sessions alongside the group programme. Coaching, not therapy.' },
     ],
-    phasesHeading: 'How the 12 weeks build',
+    phasesHeading: 'How the 12 weeks work',
     phases: [
-      { weeks: 'Weeks 1–3', title: 'Settling in', text: 'Getting to know the group, understanding how stress shows up, and simple ways to cope.' },
-      { weeks: 'Weeks 4–6', title: 'Understanding work', text: 'Common flashpoints, your rights at work, and how to report.' },
-      { weeks: 'Weeks 7–9', title: 'Confidence and voice', text: 'Practising calm responses and speaking up, using made-up scenarios.' },
-      { weeks: 'Weeks 10–12', title: 'Looking ahead', text: 'Home and family, warning signs, finishing your crisis pack, and what comes next.' },
+      { weeks: 'Weeks 1–8', title: 'Group support', text: 'Group sessions and one-to-one check-ins, in person or online.' },
+      { weeks: 'Weeks 9–12', title: 'Fitness', text: 'Four weekly one-hour fitness sessions.' },
     ],
-    after: "When the 12 weeks end, you can carry on with MOVE for continued wellbeing activity and time with people who understand the job. We'll check in again three months after you finish.",
-    afterLink: { label: 'About MOVE', href: '/programmes#programme-move' },
+    after: "Beyond the Tills is one part of Shirley's. When the 12 weeks end, you can carry on with MOVE, CONNECT and our wider support. We'll check in again three months after you finish.",
+    afterLink: { label: 'How we help', href: '/how-we-help' },
   },
   research: {
     heading: 'Why the programme is designed this way',
@@ -202,12 +204,12 @@ export const btt = {
       { q: 'Do I have to talk about what happened?', a: 'No. You never have to describe your incident, in the group or one to one. Saying nothing about it is completely fine.' },
       { q: 'What if it happened a while ago?', a: "That's fine. If it's still affecting you, Beyond the Tills may help." },
       { q: 'Does it have to be physical violence?', a: "No. Threats and abuse can have just as lasting an effect, and you're welcome to get in touch." },
-      { q: "I'm not very fit. Can I still do the boxercise?", a: "Yes. It's non-contact and at your own pace, with no sparring. You can slow down, step out or take a seated option at any time." },
+      { q: "I'm not very fit. Can I still do the fitness sessions?", a: "Yes. They're at your own pace. You can slow down, step out or take a seated option at any time." },
       { q: "Will my employer find out I'm taking part?", a: 'Not from us, unless you agree. That applies whether you got in touch yourself or your employer pointed you towards us. Confidentiality is explained clearly from the first session.' },
-      { q: 'I run a shop. Do I have to join a group?', a: 'No. Owners and managers can choose one-to-one support instead.' },
+      { q: 'I run a shop. Do I have to join a group?', a: 'No. Owners can choose one-to-one support instead.' },
       { q: 'Is this therapy?', a: "No. It's wellbeing and recovery support. If you need more, such as NHS Talking Therapies or your GP, we'll help you find it." },
-      { q: 'Where and when does it run?', a: "Each group's venue, day and time are arranged group by group, and we'll tell you before you start. We're beginning in Solihull and the West Midlands. One-to-one sessions can also be by phone or video." },
-      { q: 'What happens after the 12 weeks?', a: "You can carry on with MOVE, and we'll check in with you three months later." },
+      { q: 'Where and when does it run?', a: "In person and online, so you can join from home, after a shift or on a break. Each group's venue, day and time are arranged group by group, and we'll tell you before you start. We're beginning in Solihull and the West Midlands. One-to-one sessions can also be by phone or video." },
+      { q: 'What happens after the 12 weeks?', a: "You can carry on with MOVE, CONNECT and our wider support, and we'll check in with you three months later." },
     ],
   },
   cta: {

@@ -73,6 +73,7 @@ const { hero, stats, ways, weeks, employers } = page;
           </li>
         ))}
       </ol>
+      <p class="weeks-after measure-wide">{weeks.after}</p>
     </div>
   </section>
 
@@ -102,6 +103,7 @@ const { hero, stats, ways, weeks, employers } = page;
   .week-title { font-size: 1.25rem; margin-bottom: 0.5rem; }
   .phases { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 0 1.25rem; margin-top: var(--space-5); border-top: 1px solid var(--rule); }
   .phases li { padding-top: 1.25rem; }
+  .weeks-after { margin-top: var(--space-4); margin-bottom: 0; }
   .phase-weeks { margin: 0; font-size: 0.875rem; font-weight: 700; }
   .phase-title { font-family: var(--font-body); font-size: 1rem; font-weight: 700; letter-spacing: 0; margin: 0.25rem 0 0.4rem; }
   .employers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: var(--space-4) var(--space-5); padding: clamp(1.75rem, 1rem + 2.5vw, 3.25rem); }
