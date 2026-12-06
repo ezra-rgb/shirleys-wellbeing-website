@@ -3,19 +3,22 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SponsorBand from '../components/SponsorBand.astro';
 import { partnerLogos } from '../config/partners';
 import { partners } from '../content/pages/partners';
+import { SHOW_PARTNERS } from '../config/flags';
 const { band, hero, offer, ways, who, boundary } = partners;
 const offerHues = ['sun', 'coral', 'leaf', 'sky'];
 const wayHues = ['sun', 'coral', 'sky', 'leaf'];
 const whoHues = ['sun', 'lilac', 'leaf'];
 ---
 <BaseLayout title={partners.meta.title} description={partners.meta.description}>
-  <!-- Partner logo band: first thing on the page -->
-  <section class="logo-band tone-strip" aria-label={band.heading}>
-    <div class="container">
-      <p class="band-title">{band.heading}</p>
-      <SponsorBand items={partnerLogos} label="Our partners" />
-    </div>
-  </section>
+  <!-- Partner logo band: first thing on the page. Hidden when SHOW_PARTNERS is false (src/config/flags.ts). -->
+  {SHOW_PARTNERS && (
+    <section class="logo-band tone-strip" aria-label={band.heading}>
+      <div class="container">
+        <p class="band-title">{band.heading}</p>
+        <SponsorBand items={partnerLogos} label="Our partners" />
+      </div>
+    </section>
+  )}
 
   <section class="page-hero tone-dark" aria-labelledby="partners-title">
     <div class="container">

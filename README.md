@@ -14,7 +14,7 @@ npm run dev        # http://localhost:4321
 npm run check      # content check + type check
 npm run build      # content check, astro build, then verification of dist/
 npm run preview    # serve dist/
-npm run og         # re-render public/og-image.png with local Chrome (commit the result)
+npm run og         # re-render public/og-share.png (the link preview image) with local Chrome (commit the result)
 npm run brand      # re-derive logo files and icons from design/brand/logo-source.png (commit the results)
 ```
 
@@ -30,12 +30,12 @@ Pages are emitted as `about.html` etc. and served at `/about`. `SeoHead.astro` s
 
 | Route | In primary nav | Indexed |
 | --- | --- | --- |
-| `/` | (logo) | yes |
+| `/` | (logo); "We come to you" links to `/#we-come-to-you` | yes |
 | `/who-we-support` | Who we support | yes |
 | `/how-we-help` | How we help | yes |
 | `/retail` | Retail | yes |
 | `/about` | About | yes |
-| `/partners` | Partners (partner logo band at the top) | yes |
+| `/partners` | Partners, while `SHOW_PARTNERS` is true (partner logo band at the top). Also the "For employers" page | yes |
 | `/lets-talk` | Talk to us (CTA) | yes |
 | `/beyond-the-tills` | (linked from Retail: full programme details) | yes |
 | `/programmes`, `/sponsors` | (linked from older pages and Partners) | yes |
@@ -51,6 +51,8 @@ Programme summaries live on `/how-we-help#programmes`; Beyond the Tills detail i
 | --- | --- |
 | Organisation facts, contact, crisis lines, company details | `src/config/site.ts` |
 | Navigation | `src/config/navigation.ts` |
+| Content flags (`SHOW_THERAPY`, `SHOW_IMPACT`, `SHOW_PARTNERS`) | `src/config/flags.ts` |
+| Support journey steps (Home and How we help) | `src/content/pages/shared.ts` (`journey`) |
 | Photo slots (brief, alt text, ratio) | `src/config/photos.ts` |
 | Page copy | `src/content/pages/*.ts` |
 | Policy page copy | `src/pages/privacy.astro`, `safeguarding.astro`, `accessibility.astro` |
@@ -67,6 +69,8 @@ Programme summaries live on `/how-we-help#programmes`; Beyond the Tills detail i
 **Add a photograph.** Save it as `src/assets/photos/<slot>.jpg` using a slot name from `src/config/photos.ts`, and write its `alt` there describing what it actually shows. Until a file exists the slot renders nothing. The build fails if a photo has no alt text. Documentary photography only; no stock images. Until a programme photo exists, `/programmes` shows a line-art illustration in its place, and About shows the sunrise illustration until the founder portrait exists.
 
 **Change the logo.** The logo is text, in `src/components/Logo.astro`. The three-women icon (footer, favicon, social image) comes from `design/brand/logo-source.png`: replace it and run `npm run brand`, then `npm run og`.
+
+**Switch a section on or off.** Edit `src/config/flags.ts` (true/false) and rebuild. Read the comment above each flag first: `SHOW_THERAPY` needs two "not therapy" lines reworded at the same time, and `SHOW_IMPACT` needs verified figures added.
 
 **Add a partner logo.** Put the file in `src/assets/sponsors/` and add an entry to `src/config/partners.ts`. Only add logos the organisation has agreed to.
 

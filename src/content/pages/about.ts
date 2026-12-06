@@ -30,6 +30,11 @@ export const about = {
   // Denise's photo is her LinkedIn profile picture (200 x 200), used with her permission, 29 November 2026.
   team: {
     heading: 'Who we are',
+    // Source: Business Plan 2027 to 2032 (site update brief, December 2026).
+    intro: [
+      "Shirley's began with MOVE, Denise Sutherland's first project, created to help women build confidence and resilience through movement. The rest of our support grew around it. Today Shirley's Wellbeing CIC supports anyone living with the effects of violence and abuse, led by a focus on women and girls, starting in Solihull and the West Midlands.",
+      "Shirley's Wellbeing CIC is a Community Interest Company. Our directors are Denise Sutherland and Kim Jenkins.",
+    ],
     people: [
       {
         name: 'Denise Sutherland',
@@ -56,6 +61,7 @@ export const about = {
       label: "We're not",
       items: [
         'An emergency or crisis service',
+        // TODO when SHOW_THERAPY is turned on: reword this line (see src/config/flags.ts).
         'Therapy or treatment for trauma',
         "Investigators. We don't look into incidents or decide who was to blame",
         "Going to ask you to relive what happened. Nobody is ever asked to describe what happened",

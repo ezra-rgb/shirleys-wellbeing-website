@@ -9,14 +9,14 @@ import SeoHead from '../components/SeoHead.astro';
 import CrisisStrip from '../components/CrisisStrip.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-interface Props { title: string; description: string; noindex?: boolean; footerContact?: boolean }
-const { title, description, noindex = false, footerContact = true } = Astro.props;
+interface Props { title: string; description: string; ogTitle?: string; noindex?: boolean; footerContact?: boolean }
+const { title, description, ogTitle, noindex = false, footerContact = true } = Astro.props;
 ---
 <!doctype html>
 <html lang="en-GB" class="no-js">
   <head>
     <script is:inline>document.documentElement.classList.remove('no-js');</script>
-    <SeoHead title={title} description={description} noindex={noindex} />
+    <SeoHead title={title} description={description} ogTitle={ogTitle} noindex={noindex} />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

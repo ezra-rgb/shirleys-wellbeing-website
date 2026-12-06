@@ -3,7 +3,18 @@
 Items the V2 build could not complete without inventing content. Each is marked in the
 code where it applies. Nothing below has been guessed or published as fact.
 
-Last reviewed: 27 November 2026.
+Last reviewed: 6 December 2026.
+
+## 0. Site update to the Business Plan 2027 to 2032 (December 2026)
+Open items from the site update (branch `site-update-plan-2027`). Each is marked `TODO` in the code.
+- **Outreach places** (`src/content/pages/home.ts`, `comeToYou`): "council-run childcare and nurseries, women's groups, and our own events in Solihull". Confirm with the directors before going live.
+- **LinkedIn company URL** (`src/config/site.ts`, `social.linkedin`): set to `https://www.linkedin.com/company/shirleys-wellbeing-cic`. Confirm once the page exists; until then the footer icon may lead to a missing page.
+- **Directors named on the site** (About, Who we are): Denise Sutherland and Kim Jenkins. Directors to confirm they are happy to be named.
+- **SHOW_THERAPY** (off): before turning on, reword "Therapy or treatment for trauma" (About, "We're not") and "Therapy or trauma treatment" (How we help, "Support, not treatment").
+- **SHOW_IMPACT** (off): add verified figures to `home.goal.impact` first.
+- **SHOW_PARTNERS** (on): turn off to hide the Partners menu item and the logo band.
+- **Beyond the Tills format**: Home now describes it as 8 weeks of group support and one-to-one check-ins, then four weekly one-hour fitness sessions, in person and online. `/retail`, `/beyond-the-tills` and `/programmes` still describe the earlier format (weekly MOVE throughout, six fortnightly one-to-one coaching sessions, four three-week phases). Confirm which is current and align those pages.
+- **"Close to four times"** (`/retail`): from the business plan. BRC figures are about 455 a day (2019/20) and about 1,600 (2024/25), a ratio of about 3.5. In October this was deliberately written as "more than three times"; confirm the plan's wording is the one to publish.
 
 ## 1. Legal (Privacy)
 `src/pages/privacy.astro`: sections in italics are marked "being finalised".

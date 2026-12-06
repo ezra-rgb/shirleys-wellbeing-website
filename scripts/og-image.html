@@ -2,40 +2,34 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<title>OG image source</title>
+<title>Share image source</title>
+<!-- Share image (public/og-share.png): "dark into light". Deep teal at the top, rising to a warm dawn
+     light at the bottom. Text and the white icon sit on the dark part; the name sits on the light. -->
 <style>
   @font-face { font-family: 'Archivo'; font-weight: 800; src: url('../node_modules/@fontsource/archivo/files/archivo-latin-800-normal.woff2') format('woff2'); }
   @font-face { font-family: 'Archivo'; font-weight: 500; src: url('../node_modules/@fontsource/archivo/files/archivo-latin-500-normal.woff2') format('woff2'); }
   @font-face { font-family: 'Public Sans'; font-weight: 100 900; src: url('../node_modules/@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2') format('woff2'); }
-  html, body { margin: 0; width: 1200px; height: 630px; background: #121417; overflow: hidden; }
-  .frame { box-sizing: border-box; width: 1200px; height: 630px; padding: 64px 72px 0 84px; display: grid; grid-template-columns: 1fr 360px; gap: 48px; position: relative; }
-  .text { display: flex; flex-direction: column; justify-content: center; padding-bottom: 40px; }
-  .eyebrow { font-family: 'Public Sans'; font-weight: 650; font-size: 20px; letter-spacing: 0.14em; text-transform: uppercase; color: #D9A441; margin: 0 0 22px; }
-  h1 { font-family: 'Archivo'; font-weight: 800; font-size: 76px; line-height: 1.0; letter-spacing: -0.035em; color: #ECEAE4; margin: 0 0 32px; }
-  .tag { font-family: 'Public Sans'; font-weight: 700; font-size: 26px; color: #D9A441; margin: 0; }
-  .url { font-family: 'Public Sans'; font-size: 22px; color: #A8ADB5; margin: 8px 0 0; }
-  .side { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 44px; padding-bottom: 40px; }
-  .mark { width: 300px; }
-  .wm { display: inline-flex; flex-direction: column; color: #fff; line-height: 1; }
-  .wm-name { font-family: 'Archivo'; font-weight: 800; font-size: 64px; letter-spacing: -0.02em; }
-  .wm-rule { height: 6px; margin-top: 12px; background: linear-gradient(90deg, #b39ddb, #7fb4e0 25%, #86c29a 50%, #f2b544 75%, #e8846b); }
-  .wm-sub { font-family: 'Archivo'; font-weight: 500; font-size: 18px; letter-spacing: 0.32em; text-transform: uppercase; color: #c9ccd1; margin-top: 12px; }
-  .dawn { position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background: linear-gradient(90deg, #b39ddb, #7fb4e0 25%, #86c29a 50%, #f2b544 75%, #e8846b); }
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    background:
+      radial-gradient(ellipse 85% 60% at 50% 112%, #fff8ec 0%, #fbe6c0 38%, rgba(251, 230, 192, 0) 100%),
+      linear-gradient(180deg, #082a33 0%, #0e4553 32%, #145e70 52%, #5f8f93 68%, #d9c7a4 86%, #f6e4c4 100%);
+  }
+  .frame { box-sizing: border-box; width: 1200px; height: 630px; padding: 72px 84px 0; position: relative; }
+  h1 { font-family: 'Archivo'; font-weight: 800; font-size: 84px; line-height: 1.0; letter-spacing: -0.035em; color: #fff; margin: 0 0 30px; max-width: 760px; }
+  .tag { font-family: 'Public Sans'; font-weight: 700; font-size: 32px; color: #f2b544; margin: 0; }
+  .mark { position: absolute; top: 64px; right: 84px; width: 210px; }
+  .wm { position: absolute; left: 84px; bottom: 58px; display: inline-flex; flex-direction: column; color: #10343d; line-height: 1; }
+  .wm-name { font-family: 'Archivo'; font-weight: 800; font-size: 46px; letter-spacing: -0.02em; }
+  .wm-rule { height: 5px; width: 100%; margin-top: 10px; background: linear-gradient(90deg, #b39ddb, #7fb4e0 25%, #86c29a 50%, #f2b544 75%, #e8846b); }
 </style>
 </head>
 <body>
   <div class="frame">
-    <div class="text">
-      <p class="eyebrow">For anyone affected by violence and abuse</p>
-      <h1>It happened. It's still with you.</h1>
-      <p class="tag">See the person first.</p>
-      <p class="url">shirleyswellbeingcic.co.uk</p>
-    </div>
-    <div class="side">
-      <img class="mark" src="../src/assets/brand/logo-mark.png" alt="">
-      <div class="wm"><span class="wm-name">Shirley's</span><span class="wm-rule"></span><span class="wm-sub">Wellbeing CIC</span></div>
-    </div>
-    <div class="dawn"></div>
+    <h1>It happened. It's still with you.</h1>
+    <p class="tag">See the person first.</p>
+    <img class="mark" src="../src/assets/brand/logo-mark.png" alt="">
+    <div class="wm"><span class="wm-name">Shirley's Wellbeing CIC</span><span class="wm-rule"></span></div>
   </div>
 </body>
 </html>

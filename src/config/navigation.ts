@@ -1,17 +1,23 @@
+import { SHOW_PARTNERS } from './flags';
+
 /**
- * Primary navigation: five pages, "Talk to us" is the prominent CTA.
+ * Primary navigation. "Talk to us" is the prominent CTA.
+ * Partners shows only when SHOW_PARTNERS is true in src/config/flags.ts.
  * Stories and Get Involved still exist as routes but are not promoted here
  * until genuine content exists.
  */
 export type NavItem = { label: string; href: string; isAnchor?: boolean };
 
-export const primaryNav: NavItem[] = [
+const allNav: (NavItem & { partners?: boolean })[] = [
   { label: 'Who we support', href: '/who-we-support' },
+  { label: 'We come to you', href: '/#we-come-to-you', isAnchor: true },
   { label: 'How we help', href: '/how-we-help' },
   { label: 'Retail', href: '/retail' },
   { label: 'About', href: '/about' },
-  { label: 'Partners', href: '/partners' },
+  { label: 'Partners', href: '/partners', partners: true },
 ];
+
+export const primaryNav: NavItem[] = allNav.filter((item) => SHOW_PARTNERS || !item.partners);
 
 export const primaryCta = { label: 'Talk to us', href: '/lets-talk' };
 

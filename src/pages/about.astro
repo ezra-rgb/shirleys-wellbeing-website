@@ -37,6 +37,7 @@ const valueHues = ['sun', 'coral', 'sky', 'leaf'];
   <section id="who-we-are" class="tone-alt section" aria-labelledby="team-title">
     <div class="container">
       <h2 id="team-title">{team.heading}</h2>
+      {team.intro.map((p) => <p class="lead measure-wide">{p}</p>)}
       <ul class="team grid-2">
         {team.people.map((p, i) => (
           <li class:list={['card tone-card top-band', `hue-${['sun', 'sky'][i % 2]}`]}>

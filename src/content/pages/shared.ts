@@ -2,6 +2,8 @@
  * Copy used on more than one page.
  * Source: V2 design (home.pdf) and the V2 mandate, sections 4 and 6.
  */
+import { SHOW_THERAPY } from '../../config/flags';
+
 export const expectations = {
   heading: 'What you can expect from us',
   items: [
@@ -17,6 +19,24 @@ export const expectations = {
       link: { label: 'How confidentiality works', href: '/safeguarding' },
     },
   ],
+};
+
+/**
+ * The support journey, in order. Used on Home and How we help.
+ * Source: Business Plan 2027 to 2032 (site update brief, December 2026).
+ * THERAPY shows only when SHOW_THERAPY is true in src/config/flags.ts.
+ */
+const allJourneySteps = [
+  { title: 'TALK', text: 'Small, informal conversations with people who understand, online and through our mobile group.', strong: 'Nobody asks you to describe what happened.' },
+  { title: 'CONNECT', text: "Meet others who've been through similar things, online or in person." },
+  { title: 'MOVE', text: "Group movement and accessible fitness at your own pace, to build confidence and resilience. MOVE is where Shirley's began.", strong: "It's for wellbeing, not a replacement for therapy." },
+  { title: 'BE SUPPORTED', text: 'Help finding next steps, including specialist domestic abuse services, NHS Talking Therapies and your GP.' },
+  { title: 'THERAPY', text: 'When you need more, we can fund a course of trauma-informed therapy with an accredited therapist.', therapy: true },
+];
+
+export const journey = {
+  line: "Our support is one journey. Start wherever feels right, take the next step when you're ready, and come back whenever you need to.",
+  steps: allJourneySteps.filter((s) => SHOW_THERAPY || !s.therapy),
 };
 
 export const supportRoutes = {

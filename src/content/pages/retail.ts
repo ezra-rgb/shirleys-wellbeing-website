@@ -21,9 +21,9 @@ export const retail = {
   stats: {
     heading: "Abuse doesn't end when the incident does.",
     items: [
-      { figure: '1,600', text: 'incidents of violence and abuse against UK retail staff every day, more than three times the level before the pandemic.', source: 'BRC Crime Survey 2026 (2024/25 data)', href: 'https://brc.org.uk/news-and-events/news/operations/2026/ungated/brc-crime-report-2026/', hue: 'sun' },
-      { figure: '2 in 5', text: 'shopworkers say violence, threats and abuse cause them anxiety at work.', source: 'USDAW survey of 7,752 shopworkers, 2022', href: 'https://www.usdaw.org.uk/latest-news/nearly-a-third-of-shopworkers-are-thinking-of-quitting-because-of-violence-threats-and-abuse-an-usdaw-survey-finds/', hue: 'coral' },
-      { figure: '71%', text: 'of the retail workers we surveyed were offered no support afterwards.', source: '(our survey of 42 retail workers, 2026)', hue: 'sky' },
+      { figure: '1,600', text: 'incidents of violence and abuse against UK retail staff every day, close to four times the pre-pandemic level.', source: 'BRC Crime Survey 2026 (2024/25 data)', href: 'https://brc.org.uk/news-and-events/news/corporate-affairs/2026/ungated/hard-won-progress-on-crime-but-job-far-from-done/', hue: 'sun' },
+      { figure: '2 in 5', text: 'shopworkers say violence, threats and abuse cause them anxiety at work.', source: '(USDAW survey of 7,752 members)', href: 'https://www.usdaw.org.uk/latest-news/nearly-a-third-of-shopworkers-are-thinking-of-quitting-because-of-violence-threats-and-abuse-an-usdaw-survey-finds/', hue: 'coral' },
+      { figure: '71%', text: 'of the retail workers we surveyed were offered no support afterwards.', source: "(Shirley's Wellbeing survey of 42 retail workers, 2026)", hue: 'sky' },
     ],
   },
   ways: {

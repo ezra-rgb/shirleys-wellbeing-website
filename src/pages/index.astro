@@ -3,11 +3,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Expectations from '../components/Expectations.astro';
 import RouteIcon from '../components/RouteIcon.astro';
 import { home } from '../content/pages/home';
+import { journey } from '../content/pages/shared';
 import { site } from '../config/site';
-const { hero, who, help, retail } = home;
-const routeHues = ['coral', 'sky', 'leaf', 'lilac'];
+import { SHOW_IMPACT } from '../config/flags';
+const { hero, who, comeToYou, help, retail, goal } = home;
+const routeHues = ['coral', 'sky', 'leaf', 'lilac', 'sun'];
 ---
-<BaseLayout title={home.meta.title} description={home.meta.description}>
+<BaseLayout title={home.meta.title} description={home.meta.description} ogTitle={home.meta.ogTitle}>
   <!-- Dark hero, text only -->
   <section class="page-hero home-hero tone-dark" aria-labelledby="hero-title">
     <div class="container">
@@ -38,24 +40,39 @@ const routeHues = ['coral', 'sky', 'leaf', 'lilac'];
           </li>
         ))}
       </ul>
+      <p class="body-lg measure-wide who-closing">{who.closing}</p>
     </div>
   </section>
 
-  <!-- Dark: how we help -->
+  <!-- Light: we come to you -->
+  <section id="we-come-to-you" class="tone-alt section" aria-labelledby="come-title">
+    <div class="container">
+      <p class="eyebrow">{comeToYou.eyebrow}</p>
+      <h2 id="come-title" class="measure">{comeToYou.heading}</h2>
+      <p class="lead measure-wide">{comeToYou.text}</p>
+      <div class="button-row">
+        <a class="button button-primary" href={comeToYou.cta.href}>{comeToYou.cta.label}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dark: how we help, one journey -->
   <section class="tone-panel section" aria-labelledby="help-title">
     <div class="container">
       <p class="eyebrow">{help.eyebrow}</p>
       <h2 id="help-title" class="measure">{help.heading}</h2>
       <p class="lead measure-wide">{help.lead}</p>
-      <ul class="grid-4 cards">
-        {help.routes.map((r, i) => (
+      <p class="lead measure-wide">{journey.line}</p>
+      <ol class="grid-4 cards">
+        {journey.steps.map((r, i) => (
           <li class:list={['card-dark tone-dark pad top-band route', `hue-${routeHues[i]}`]}>
             <span class="hue-ink"><RouteIcon name={r.title} /></span>
+            <p class="tag">Step {i + 1}</p>
             <h3 class="route-title">{r.title}</h3>
             <p>{r.text}{r.strong && <> <strong>{r.strong}</strong></>}</p>
           </li>
         ))}
-      </ul>
+      </ol>
       <div class="soon">
         <p>{help.comingSoon}</p>
         <div class="button-row">
@@ -73,6 +90,7 @@ const routeHues = ['coral', 'sky', 'leaf', 'lilac'];
         <p class="eyebrow retail-eyebrow">{retail.eyebrow}</p>
         <h2 id="retail-title">{retail.heading}</h2>
         <p class="lead">{retail.lead}</p>
+        <p>{retail.onePart}</p>
         <div class="button-row">
           <a class="button button-primary" href={retail.primaryCta.href}>{retail.primaryCta.label}</a>
           <a class="button button-ghost" href={retail.secondaryCta.href}>{retail.secondaryCta.label}</a>
@@ -96,6 +114,27 @@ const routeHues = ['coral', 'sky', 'leaf', 'lilac'];
       <Expectations headingLevel="h2" />
     </div>
   </section>
+
+  <!-- Light: our goal -->
+  <section id="our-goal" class="tone-alt section" aria-labelledby="goal-title">
+    <div class="container">
+      <p class="eyebrow">{goal.eyebrow}</p>
+      <h2 id="goal-title" class="measure">{goal.heading}</h2>
+      <span class="dawn-rule"></span>
+      <p class="lead measure-wide">{goal.text}</p>
+      {SHOW_IMPACT && goal.impact.length > 0 && (
+        <ul class="figure-list cards" aria-label="Our impact so far">
+          {goal.impact.map((s) => (
+            <li class="hue-leaf">
+              <p class="figure-num">{s.figure}</p>
+              <p>{s.text}</p>
+              <p class="caption">{s.source}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
 </BaseLayout>
 <style>
   .home-hero h1 { max-width: 12ch; }
@@ -103,7 +142,11 @@ const routeHues = ['coral', 'sky', 'leaf', 'lilac'];
   h2 { margin-bottom: 1.25rem; }
   .cards { margin-top: var(--space-5); }
   .who-card { min-height: 17rem; }
+  .body-lg { font-size: 1.1875rem; }
+  .who-closing { margin-top: var(--space-4); margin-bottom: 0; }
   .route :global(.route-icon) { margin-bottom: 1rem; }
+  /* Step numbers: light caption colour, as hue colours are below 4.5:1 on the dark panel at this size. */
+  .route .tag { color: var(--dark-caption); }
   .route-title { font-size: 1.1875rem; letter-spacing: 0.04em; margin-bottom: 0.75rem; }
   .route p { font-size: 1rem; }
   .route strong { color: var(--dark-text); }
@@ -111,7 +154,8 @@ const routeHues = ['coral', 'sky', 'leaf', 'lilac'];
   .soon p { margin: 0; color: var(--dark-text); }
   .retail-eyebrow { color: var(--amber-text); }
   .split { align-items: start; }
-  .split .lead { margin-bottom: 2rem; }
+  .split .lead { margin-bottom: 1rem; }
+  .split .lead + p { margin-bottom: 2rem; }
   /* The expectations panel brings its own top margin; the section above already spaces it. */
   .section-flush-top :global(.expect) { margin-top: 0; }
 </style>

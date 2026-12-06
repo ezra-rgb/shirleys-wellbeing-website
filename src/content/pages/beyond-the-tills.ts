@@ -36,9 +36,9 @@ export const btt = {
     label: "Shirley's Wellbeing survey",
     note: '42 retail workers, 2026. A local, self-selected group: it shows the local picture, not all retail workers.',
     items: [
-      { figure: '95%', text: 'of respondents had experienced abuse at work.' },
-      { figure: '45%', text: 'said abuse had affected their mental health.' },
-      { figure: '71%', text: 'said they were offered no support after an incident (our survey of 42 retail workers, 2026).' },
+      { figure: '95%', text: "of respondents had experienced abuse at work (Shirley's Wellbeing survey of 42 retail workers, 2026)." },
+      { figure: '45%', text: "said abuse had affected their mental health (Shirley's Wellbeing survey of 42 retail workers, 2026)." },
+      { figure: '71%', text: "said they were offered no support after an incident (Shirley's Wellbeing survey of 42 retail workers, 2026)." },
     ],
   },
   who: {

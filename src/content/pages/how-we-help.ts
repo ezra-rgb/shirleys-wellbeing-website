@@ -3,12 +3,14 @@
  * existing Home "How we help" routes, the Programmes page (MOVE "Piloting now", Beyond the Tills
  * "Register your interest") and Beyond the Tills "Support, not treatment".
  * The women and girls programme has no details yet: the owner will supply them.
+ * December 2026: the ways in became one journey (TALK, CONNECT, MOVE, BE SUPPORTED), per the
+ * Business Plan 2027 to 2032. The steps are in shared.ts (journey), shared with Home.
  */
 export const howWeHelp = {
   meta: {
     title: "How we help | Shirley's Wellbeing CIC",
     description:
-      "Talk, connect, be supported and move: the ways Shirley's helps people living with the effects of violence and abuse. We don't investigate, and you never have to describe what happened.",
+      "Talk, connect, move and be supported: the ways Shirley's helps people living with the effects of violence and abuse. We don't investigate, and you never have to describe what happened.",
   },
   hero: {
     eyebrow: 'How we help',
@@ -19,14 +21,8 @@ export const howWeHelp = {
     secondaryCta: { label: 'Our programmes', href: '#programmes' },
   },
   routes: {
-    eyebrow: 'Four ways in',
+    eyebrow: 'One journey',
     heading: 'Start wherever feels right.',
-    items: [
-      { title: 'TALK', text: 'Small, informal, light-touch conversations with people who understand. Go at your own pace and say as much or as little as you like.', strong: 'Nobody is ever asked to describe what happened.' },
-      { title: 'CONNECT', text: "Meet others who've been through something similar, so you're not the only one in the room who gets it. Groups are small and you can just listen." },
-      { title: 'BE SUPPORTED', text: 'Help finding the right next step when you need more than we can offer, including specialist domestic abuse services, NHS Talking Therapies and your GP. These are specialist services, not ones we provide.' },
-      { title: 'MOVE', text: 'Group movement and accessible fitness, at your own pace and for every fitness level. Regular activity can support wellbeing and help ease anxiety and low mood.', strong: 'For wellbeing, not a replacement for therapy.' },
-    ],
   },
   programmes: {
     eyebrow: 'Our programmes',
@@ -40,6 +36,7 @@ export const howWeHelp = {
   boundaries: {
     heading: 'Support, not treatment.',
     are: { label: 'We are', items: ['Wellbeing and recovery support', 'Designed around choice and safety', "Alongside clinical or specialist support where it's needed"] },
+    // TODO when SHOW_THERAPY is turned on: reword "Therapy or trauma treatment" (see src/config/flags.ts).
     not: { label: "We're not", items: ['An emergency service', 'Therapy or trauma treatment', 'An investigation'] },
   },
 };

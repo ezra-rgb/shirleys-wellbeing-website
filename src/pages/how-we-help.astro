@@ -2,9 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import RouteIcon from '../components/RouteIcon.astro';
 import { howWeHelp as page } from '../content/pages/how-we-help';
-import { expectations, supportRoutes } from '../content/pages/shared';
+import { expectations, supportRoutes, journey } from '../content/pages/shared';
 const { hero, routes, programmes, boundaries } = page;
-const routeHues = ['coral', 'sky', 'leaf', 'lilac'];
+const routeHues = ['coral', 'sky', 'leaf', 'lilac', 'sun'];
 const supportHues = ['lilac', 'leaf', 'sky', 'sun', 'coral'];
 ---
 <BaseLayout title={page.meta.title} description={page.meta.description}>
@@ -25,18 +25,20 @@ const supportHues = ['lilac', 'leaf', 'sky', 'sun', 'coral'];
     <div class="container">
       <p class="eyebrow">{routes.eyebrow}</p>
       <h2 id="routes-title" class="measure">{routes.heading}</h2>
-      <ul class="grid-2 cards">
-        {routes.items.map((r, i) => (
+      <p class="lead measure-wide">{journey.line}</p>
+      <ol class="grid-2 cards">
+        {journey.steps.map((r, i) => (
           <li class:list={['card tone-card top-band route', `hue-${routeHues[i]}`]}>
             <span class="hue-ink route-icon-wrap"><RouteIcon name={r.title} /></span>
             <div>
+              <p class="tag">Step {i + 1}</p>
               <h3 class="route-title">{r.title}</h3>
               <p>{r.text}</p>
               {r.strong && <p><strong>{r.strong}</strong></p>}
             </div>
           </li>
         ))}
-      </ul>
+      </ol>
     </div>
   </section>
 

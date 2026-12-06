@@ -54,7 +54,8 @@ export const site = {
 
   // Social profiles shown in the footer. Empty string = not supplied, nothing renders.
   social: {
-    linkedin: '',
+    // TODO: confirm this URL once the company LinkedIn page exists.
+    linkedin: 'https://www.linkedin.com/company/shirleys-wellbeing-cic',
   },
 
   copyrightYear: new Date().getFullYear(),
