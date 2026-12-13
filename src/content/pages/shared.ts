@@ -12,8 +12,7 @@ export const expectations = {
     { lead: 'Your safety comes first.', text: "We'll agree with you how and when it's safe to get in touch." },
     { lead: "We'll tell you what happens next", text: 'before it happens.' },
     {
-      // The full confidentiality terms and safeguarding exceptions are awaiting approval
-      // (docs/CONTENT-DEPENDENCIES.md). Only the serious-risk-of-harm example is supplied.
+      // Full terms: /safeguarding (Safeguarding Policy, effective 15 December 2026).
       lead: 'Confidentiality.',
       text: 'We treat what you tell us with care. In rare situations, such as a serious risk of harm, information may need to be shared.',
       link: { label: 'How confidentiality works', href: '/safeguarding' },

@@ -52,6 +52,19 @@ export const site = {
     ],
   },
 
+  // Safeguarding referral routes shown on /safeguarding and /safeguarding-policy.
+  // Source: Safeguarding Policy section 16 (approved, effective 15 December 2026); numbers from
+  // solihull.gov.uk, birmingham.gov.uk and NHS Birmingham and Solihull ICB (checked 13 December 2026).
+  safeguardingContacts: {
+    councils: [
+      { label: 'Worried about a child in Solihull', name: '0121 788 4300', href: 'tel:+441217884300', outOfHours: { name: '0121 605 6060', href: 'tel:+441216056060' } },
+      { label: 'Worried about an adult in Solihull', name: '0121 704 8007', href: 'tel:+441217048007' },
+      { label: 'Worried about a child in Birmingham', name: '0121 303 1888', href: 'tel:+441213031888', outOfHours: { name: '0121 675 4806', href: 'tel:+441216754806' } },
+      { label: 'Worried about an adult in Birmingham', name: '0121 303 1234', href: 'tel:+441213031234' },
+    ],
+    nspccWhistleblowing: { name: '0800 028 0285', href: 'tel:+448000280285' },
+  },
+
   // Social profiles shown in the footer. Empty string = not supplied, nothing renders.
   social: {
     // Company page confirmed by the owner, 6 December 2026.

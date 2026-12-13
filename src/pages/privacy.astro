@@ -1,8 +1,8 @@
 ---
 /**
- * Privacy notice. Contains only facts that are known and verifiable about how
- * Shirley's and this website handle information. Sections marked `pending` need
- * approved wording before this notice is complete: see docs/CONTENT-DEPENDENCIES.md.
+ * Privacy notice. Source for the support, sharing, retention and rights sections:
+ * Confidentiality, Information Sharing and Data Protection Policy (safeguarding suite
+ * document 10), approved by the directors, effective 15 December 2026.
  */
 import PolicyLayout from '../layouts/PolicyLayout.astro';
 import { site } from '../config/site';
@@ -13,8 +13,7 @@ const { contact, legal } = site;
   description="How Shirley's Wellbeing CIC handles the information you share when you phone, text or email us, take part in our survey, or visit this website."
   heading="Privacy"
   intro="How we handle the information you share with us when you phone, text or email, when you take part in our survey, and when you visit this website."
-  updated="7 October 2026"
-  pending
+  updated="13 December 2026"
 >
   <h2>Who we are</h2>
   <p>
@@ -41,14 +40,43 @@ const { contact, legal } = site;
   </ul>
   <p>The website is hosted by Render. Like any web host, it may keep standard technical records of requests, such as IP addresses, to run and protect the service.</p>
 
-  <h2>Why we use your information, and how long we keep it</h2>
-  <p class="pending">This section is being finalised and will set out the lawful basis we rely on and how long we keep phone, text, email and survey information.</p>
+  <h2>If you take part in our support</h2>
+  <p>When you take part in TALK, CONNECT, MOVE, Beyond the Tills or our other support, we keep only what we need to support you safely: your name, how and when it's safe to contact you, when you attend, and how you're feeling over time. We never ask you to describe what happened. Health information, such as the questionnaire you fill in before MOVE, is kept only to keep you safe in sessions.</p>
+  <p>We keep this on Shirley's own secure systems, with individual logins and two-step sign-in. Anything about your safety is kept separately, and only the people who need it can see it. We never keep your information on personal phones or personal email.</p>
+
+  <h2>Why we use your information</h2>
+  <ul>
+    <li>To support you and keep you safe. We rely on our legitimate interests, and for health information on your explicit consent or, where the law allows, the substantial public interest in supporting people and keeping them safe.</li>
+    <li>To protect people from harm, where the law requires or allows it. See our <a href="/safeguarding">safeguarding and confidentiality page</a>.</li>
+    <li>To understand what changes for people we support, and to report to our funders. Anything we share with funders is anonymous.</li>
+    <li>To use a photo, quote or story, only with your written consent, which you can withdraw at any time.</li>
+  </ul>
+
+  <h2>How long we keep information</h2>
+  <ul>
+    <li>Phone, text and email enquiries that don't lead to ongoing support: 12 months.</li>
+    <li>Records of support you receive: 7 years after we were last in touch, which our funders require.</li>
+    <li>Safeguarding records: 7 years after we were last in touch, or until a child's 25th birthday.</li>
+    <li>MOVE health questionnaires: 3 years after your last session.</li>
+  </ul>
+  <p>After that, information is securely deleted or made anonymous. We may keep it longer only where the law requires, for example during a police investigation.</p>
 
   <h2>Who we share information with</h2>
-  <p>There are rare situations, such as a serious risk of harm, where information may need to be shared. Our <a href="/safeguarding">safeguarding and confidentiality page</a> explains this.</p>
-  <p class="pending">The full list of who we may share information with, and the services we use to store it, is being finalised.</p>
+  <p>We never sell your information. We never tell a partner, ex-partner, family member or employer whether you use Shirley's.</p>
+  <ul>
+    <li><strong>Other services</strong>, such as a specialist domestic abuse service, NHS Talking Therapies or your GP: only with your agreement.</li>
+    <li><strong>Safeguarding</strong>: in rare situations, such as a serious risk of harm, we may need to share information with children's services, adult safeguarding or the police. Our <a href="/safeguarding">safeguarding and confidentiality page</a> explains when, and how we involve you.</li>
+    <li><strong>Our service providers</strong>, who store or carry information for us under contract: our records system, our email provider, the online video platforms we use for online sessions (such as Zoom or Microsoft Teams), and WhatsApp (one-to-one messages, which are end-to-end encrypted).</li>
+  </ul>
 
   <h2>Your rights</h2>
-  <p>You can contact us to ask what information we hold about you. If you are unhappy with how we have handled your information, please tell us. You can also raise a concern with the Information Commissioner's Office at <a href="https://ico.org.uk/" rel="noopener">ico.org.uk</a>.</p>
-  <p class="pending">A full description of your rights and how to use them is being finalised.</p>
+  <p>You have the right to:</p>
+  <ul>
+    <li>know how we use your information (this notice);</li>
+    <li>ask for a copy of the information we hold about you;</li>
+    <li>ask us to correct it;</li>
+    <li>ask us to delete it, or to limit or stop how we use it, in some circumstances.</li>
+  </ul>
+  <p>To use any of these rights, call <a href={contact.phoneHref}>{contact.phoneDisplay}</a> or email <a href={contact.emailHref}>{contact.email}</a>. We'll reply within one month. To keep you safe, we'll check carefully that a request really comes from you before we share anything, because someone else may try to ask for your information. We may hold back information if sharing it would put someone at risk of serious harm.</p>
+  <p>If you are unhappy with how we have handled your information, please tell us. You can also raise a concern with the Information Commissioner's Office at <a href="https://ico.org.uk/" rel="noopener">ico.org.uk</a>.</p>
 </PolicyLayout>
