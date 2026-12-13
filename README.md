@@ -39,7 +39,7 @@ Pages are emitted as `about.html` etc. and served at `/about`. `SeoHead.astro` s
 | `/lets-talk` | Talk to us (CTA) | yes |
 | `/beyond-the-tills` | (linked from Retail: full programme details) | yes |
 | `/programmes`, `/sponsors` | (linked from older pages and Partners) | yes |
-| `/staying-safe-online`, `/privacy`, `/safeguarding`, `/accessibility` | footer | yes |
+| `/staying-safe-online`, `/privacy`, `/safeguarding`, `/safeguarding-policy`, `/accessibility` | footer | yes |
 | `/stories`, `/get-involved` | no, until genuine content exists | noindex |
 | `/404` | | noindex |
 
@@ -55,7 +55,7 @@ Programme summaries live on `/how-we-help#programmes`; Beyond the Tills detail i
 | Support journey steps (Home and How we help) | `src/content/pages/shared.ts` (`journey`) |
 | Photo slots (brief, alt text, ratio) | `src/config/photos.ts` |
 | Page copy | `src/content/pages/*.ts` |
-| Policy page copy | `src/pages/privacy.astro`, `safeguarding.astro`, `accessibility.astro` |
+| Policy page copy | `src/pages/privacy.astro`, `safeguarding.astro`, `safeguarding-policy.astro`, `accessibility.astro` |
 | Design tokens, including the "hope" accent colours | `src/styles/tokens.css` |
 | Partner logos (Partners page band) | `src/config/partners.ts`, `src/assets/sponsors/` |
 | Text logo | `src/components/Logo.astro` |

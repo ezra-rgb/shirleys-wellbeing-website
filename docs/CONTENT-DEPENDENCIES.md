@@ -26,12 +26,10 @@ Still open, behind flags in `src/config/flags.ts`:
 - Approval of the whole notice by whoever signs off legal content.
 
 ## 2. Safeguarding / confidentiality
-`src/pages/safeguarding.astro` and `src/content/pages/shared.ts` (Confidentiality item).
-- Full list of circumstances in which information may need to be shared. Only "serious risk of harm" was supplied.
-- Who sees what someone shares, how it is recorded and kept secure.
-- Position on sharing with employers: **confirmed 26 October 2026.** Staff and self-referrals get confidentiality (we do not tell an employer what someone shares or whether they are taking part unless they agree), and employers get confidentiality about their business. Published on the Beyond the Tills page; the safeguarding exceptions above still need writing up.
-- Safeguarding policy and the named safeguarding contact/lead.
-- How a person is involved if information has to be shared.
+**Done 13 December 2026.** `src/pages/safeguarding.astro` (plain-language summary), `src/pages/safeguarding-policy.astro` (public version of the Safeguarding Policy) and the support, sharing, retention and rights sections of `src/pages/privacy.astro` now follow the safeguarding suite approved by the directors (effective 15 December 2026, review December 2027). The site names roles, not people (owner decision, 13 December 2026).
+- When the policy is reviewed, update both pages and the "updated" dates.
+- If a separate safeguarding email address is set up, change the "How to raise a concern" sections on both pages.
+- ICO registration number: add to `privacy.astro` once confirmed.
 
 ## 3. Company information
 - Company number 17308401 and registered office (10 Fowler Road, Sutton Coldfield, England, B75 7LW) were taken from Companies House on 7 October 2026. Confirm this is the address you want published (it is a public record and legally required on the website). If the registered office changes, edit `src/config/site.ts`.

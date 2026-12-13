@@ -25,5 +25,7 @@ export const legalNav: NavItem[] = [
   { label: 'Staying safe online', href: '/staying-safe-online' },
   { label: 'Privacy', href: '/privacy' },
   { label: 'Safeguarding', href: '/safeguarding' },
+  { label: 'Safeguarding policy', href: '/safeguarding-policy' },
+  { label: 'Raise a concern', href: '/safeguarding#raise-a-concern' },
   { label: 'Accessibility', href: '/accessibility' },
 ];

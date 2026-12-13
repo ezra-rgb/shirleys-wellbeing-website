@@ -1,25 +1,27 @@
 ---
 /**
- * Safeguarding and confidentiality. Only the principles supplied in the V2 mandate are stated.
- * The detailed confidentiality exceptions, process and safeguarding lead are awaiting
- * approval and are marked `pending`: see docs/CONTENT-DEPENDENCIES.md.
+ * Safeguarding and confidentiality: the plain-language public summary.
+ * Source: Shirley's Wellbeing CIC Safeguarding Policy and suite (documents 1 to 13),
+ * approved by the directors, effective 15 December 2026. The full public version of the
+ * policy is /safeguarding-policy. Roles are published, not names (owner decision, 13 December 2026).
  */
 import PolicyLayout from '../layouts/PolicyLayout.astro';
 import { site } from '../config/site';
+const { contact } = site;
 ---
 <PolicyLayout
   title="Safeguarding and confidentiality | Shirley's Wellbeing CIC"
-  description="What happens to what you share with Shirley's Wellbeing CIC, when information may need to be shared, and where to get urgent help. Shirley's is not an emergency service."
+  description="What happens to what you share with Shirley's Wellbeing CIC, when information may need to be shared, how to raise a safeguarding concern, and where to get urgent help. Shirley's is not an emergency service."
   heading="Safeguarding and confidentiality"
-  intro="What happens to the things you tell us, and the rare situations where information may need to be shared."
-  updated="7 October 2026"
-  pending
+  intro="What happens to the things you tell us, the rare situations where information may need to be shared, and how to raise a concern."
+  updated="13 December 2026"
 >
   <h2>If you need help now</h2>
   <p><strong>{site.crisis.notEmergency}.</strong> If you or someone else is in danger, or you need urgent help, please contact:</p>
   <ul>
     {site.crisis.lines.map((l) => <li>{l.label}: <a href={l.href}>{l.name}</a></li>)}
   </ul>
+  <p>{site.silentSolution}</p>
 
   <h2>You stay in control of what you share</h2>
   <ul>
@@ -31,16 +33,57 @@ import { site } from '../config/site';
 
   <h2>What happens to what you tell us</h2>
   <p>We treat what you tell us with care. We are not investigators: we don't look into incidents or decide who was to blame.</p>
-  <p class="pending">Details of who can see what you share, how it is recorded and how it is kept secure are being finalised.</p>
+  <ul>
+    <li>Only the people at Shirley's who need to know to support you can see what you share.</li>
+    <li>We keep records on Shirley's own secure systems, never on personal phones or personal email.</li>
+    <li>Anything about your safety is kept separately, and only our safeguarding lead and the people they name can see it.</li>
+    <li>We keep information only for as long as we need it. Our <a href="/privacy">privacy notice</a> explains how long.</li>
+  </ul>
 
   <h2>When information may need to be shared</h2>
-  <p>There are rare situations where we may need to share information, for example if there is a serious risk of harm to you or to someone else.</p>
-  <p class="pending">The full list of these situations, who we would share information with, and how we would involve you are being finalised and approved.</p>
+  <p>We can't promise to keep everything confidential, and we'll always tell you this before you share anything. We would share information without your agreement only when it's needed to:</p>
+  <ul>
+    <li>protect a child;</li>
+    <li>protect you or someone else from serious harm;</li>
+    <li>prevent or detect a serious crime; or</li>
+    <li>follow the law or a court order.</li>
+  </ul>
+  <p>If that happens, we share only what is needed, only with the people who need it, such as children's services, adult safeguarding, a specialist domestic abuse service or the police. We'll tell you first, unless telling you would put you or someone else in more danger.</p>
+  <p>If you're an adult and only your own safety is at risk, it's your choice whether we refer you anywhere, unless the risk to your life is very high.</p>
+  <p><strong>We will never</strong> tell a partner, ex-partner, family member or anyone else whether you use Shirley's, or where and when you take part.</p>
 
   <h2>Your employer</h2>
-  <p class="pending">Our position on sharing information with employers, including when an employer has referred you, is being confirmed and will be set out here.</p>
+  <p>If you're on Beyond the Tills, we don't tell your employer what you share with us. We don't tell them whether you're taking part unless you agree, even if your employer pointed you towards us. Managers have their own separate sessions and never hear about individual staff.</p>
+  <p>The only exception is the rare situations above, such as a serious risk of harm to you or others.</p>
+
+  <h2>How we keep you safe</h2>
+  <ul>
+    <li><strong>Safe contact.</strong> Before we get in touch, we ask how and when it's safe to reach you, and whether we can leave messages. We follow what you tell us every time.</li>
+    <li><strong>Private groups.</strong> Online groups use a private link sent only to people who've signed up, and are never recorded. We don't put people in WhatsApp groups, because everyone in a group can see each other's numbers.</li>
+    <li><strong>Venues and times</strong> for our groups are shared only with people taking part.</li>
+    <li><strong>Checked and trained people.</strong> Everyone who works or volunteers with us has safety checks, including DBS checks where needed, and safeguarding training.</li>
+    <li><strong>Children.</strong> If we're ever worried about a child, we always act to keep them safe.</li>
+  </ul>
 
   <h2>Our safeguarding arrangements</h2>
-  <p class="pending">Our safeguarding policy, and who to contact with a safeguarding concern, will be published here.</p>
-  <p>In the meantime, if you have a concern, contact us on <a href={site.contact.phoneHref}>{site.contact.phoneDisplay}</a> or <a href={site.contact.emailHref}>{site.contact.email}</a>. If anyone is in immediate danger, call <a href="tel:999">999</a>.</p>
+  <p>Shirley's has a Designated Safeguarding Lead and a Deputy Designated Safeguarding Lead, both trained to safeguarding lead level for adults and children. Between them, one of them can be reached whenever a Shirley's session is running.</p>
+  <p>Our directors have approved a full set of safeguarding policies and procedures, which take effect on 15 December 2026 and are reviewed every year. You can <a href="/safeguarding-policy">read our safeguarding policy</a>.</p>
+
+  <h2 id="raise-a-concern">How to raise a concern</h2>
+  <p>If you're worried about the safety of someone we work with, or about anything Shirley's has done, please tell us. You don't need proof.</p>
+  <ul>
+    <li>If anyone is in immediate danger, call <a href="tel:999">999</a>.</li>
+    <li>Call or text <a href={contact.phoneHref}>{contact.phoneDisplay}</a> and ask for our safeguarding lead.</li>
+    <li>Or email <a href={contact.emailHref}>{contact.email}</a> with "Safeguarding" in the subject line. Email is not checked out of hours, so don't use it in an emergency.</li>
+  </ul>
+  <p>If your concern is about someone who works or volunteers for Shirley's, it will be handled by someone with no connection to them. If it's about our safeguarding lead or deputy, you can ask to speak to a director instead.</p>
+  <p>You can also contact the council directly:</p>
+  <ul>
+    {site.safeguardingContacts.councils.map((c) => (
+      <li>{c.label}: <a href={c.href}>{c.name}</a>{c.outOfHours && <> (evenings and weekends <a href={c.outOfHours.href}>{c.outOfHours.name}</a>)</>}</li>
+    ))}
+  </ul>
+
+  <h2>If you work or volunteer with us</h2>
+  <p>You can raise a concern about anything at Shirley's, including how safeguarding is handled, without fear of being treated badly for speaking up. Our Speak Up policy explains how, including who to go to outside Shirley's. Ask our safeguarding lead or a director for a copy.</p>
 </PolicyLayout>
